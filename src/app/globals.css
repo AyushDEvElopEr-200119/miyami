@@ -1,26 +1,123 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* BooyahGo brand tokens — logo purples + a Miami Beach palette (sand, ocean, flamingo, sunset) */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand-950: #1a1238;
+  --color-brand-900: #2b1d5c;
+  --color-brand-800: #3b2a78; /* logo dark purple */
+  --color-brand-700: #4b3a96;
+  --color-brand-600: #6553b0; /* logo light purple */
+  --color-brand-500: #7d6cc6;
+  --color-brand-400: #a091dc;
+  --color-brand-200: #d9d2f4;
+  --color-brand-100: #ece8fb;
+  --color-brand-50: #f6f4fe;
+
+  /* Miami Beach accents */
+  --color-sun-600: #e8513f; /* sunset coral (CTAs) */
+  --color-sun-500: #ff6a55;
+  --color-sun-400: #ff9478;
+  --color-sun-100: #ffe3da;
+  --color-flamingo: #ff8fb1; /* Art Deco pink */
+  --color-flamingo-100: #ffe4ee;
+  --color-sea-900: #063a4a; /* deep Atlantic */
+  --color-sea-800: #0a5266;
+  --color-sea-700: #0b6f80;
+  --color-sea-600: #0e8f96; /* ocean teal */
+  --color-sea-500: #17b3b0;
+  --color-sea-300: #7fdcd4;
+  --color-sea-100: #d5f4f0; /* shallow water */
+  --color-mint: #bff0e2;
+
+  --color-ink: #0f2530; /* ocean-night navy */
+  --color-muted: #5f7179;
+  --color-line: #ecdcc4;
+  --color-canvas: #fbf3e4; /* warm sand */
+  --color-paper: #fffaf1;
+
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-fraunces);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-jakarta), system-ui, sans-serif;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+.animate-kenburns {
+  animation: kenburns 7s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-kenburns {
+    animation: none;
+  }
+}
+
+/* Miami sunset gradient (purple → flamingo → coral), echoing the logo */
+.bg-sunset {
+  background-image: linear-gradient(120deg, var(--color-brand-800) 0%, #b04fa3 38%, var(--color-flamingo) 68%, var(--color-sun-500) 100%);
+}
+.text-sunset {
+  background-image: linear-gradient(90deg, var(--color-flamingo), var(--color-sun-400));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.bg-ocean {
+  background-image: linear-gradient(180deg, var(--color-sea-900) 0%, var(--color-sea-800) 55%, var(--color-sea-700) 100%);
+}
+/* Art Deco pinstripes */
+.deco-stripes {
+  background-image: repeating-linear-gradient(90deg, transparent 0 14px, rgb(255 255 255 / 0.35) 14px 16px);
+}
+
+/* Retro Miami sunset: gradient sun sliced by horizontal bands toward the bottom */
+.retro-sun {
+  background-image: linear-gradient(180deg, var(--color-sun-400) 0%, var(--color-flamingo) 45%, #b04fa3 75%, var(--color-brand-600) 100%);
+  opacity: 0.85;
+  -webkit-mask-image: linear-gradient(180deg, #000 0 34%, transparent 34% 37%, #000 37% 44%, transparent 44% 48%, #000 48% 54%, transparent 54% 59%, #000 59% 64%, transparent 64% 71%, #000 71%);
+  mask-image: linear-gradient(180deg, #000 0 34%, transparent 34% 37%, #000 37% 44%, transparent 44% 48%, #000 48% 54%, transparent 54% 59%, #000 59% 64%, transparent 64% 71%, #000 71%);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
 }

@@ -1,0 +1,54 @@
+import Link from "next/link";
+import { Phone } from "lucide-react";
+import { Logo } from "@/components/Header";
+
+const cols = [
+  { title: "Explore", links: ["Hotels", "Things to Do", "Deals", "Destinations", "Gift Cards"] },
+  { title: "Support", links: ["Help Center", "Manage a Booking", "Cancellation Options", "Accessibility", "Safety"] },
+  { title: "Company", links: ["About BooyahGo", "Careers", "Press", "Partner with Us", "Affiliates"] },
+];
+
+export default function Footer() {
+  return (
+    <footer className="mt-24 bg-sea-900 text-white/80">
+      <div className="bg-sunset h-1.5" />
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-5">
+        <div className="md:col-span-2">
+          <Link href="/" aria-label="BooyahGo home" className="inline-block rounded-3xl bg-paper px-6 py-4 shadow-lg shadow-black/20">
+            <Logo className="h-20 w-auto" />
+          </Link>
+          <p className="mt-5 max-w-xs text-sm">Hotels and experiences across all 50 states, with the total price up front.</p>
+          <a href="tel:18002669242" className="mt-6 inline-flex items-center gap-2 font-semibold text-white">
+            <Phone className="size-4" /> 1-800-BOOYAHGO
+          </a>
+          <p className="mt-1 text-xs text-white/60">24/7 U.S.-based customer support</p>
+        </div>
+        {cols.map((c) => (
+          <div key={c.title}>
+            <h3 className="text-sm font-bold uppercase tracking-wider text-white">{c.title}</h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {c.links.map((l) => (
+                <li key={l}>
+                  <Link href="#" className="hover:text-white">
+                    {l}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <p>© 2026 BooyahGo, Inc. All rights reserved.</p>
+          <div className="flex flex-wrap gap-5">
+            <Link href="#">Terms of Use</Link>
+            <Link href="#">Privacy Policy</Link>
+            <Link href="#">Your Privacy Choices</Link>
+            <Link href="#">Do Not Sell or Share My Personal Information</Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

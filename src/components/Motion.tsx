@@ -61,12 +61,15 @@ export function SmoothScroll() {
           onUpdate: (self) => {
             const hide = self.direction === 1 && self.scroll() > 240;
             gsap.to(header, { yPercent: hide ? -140 : 0, duration: 0.5, ease: "power3.out", overwrite: true });
+            // Lets sticky bars below the header move up into the space it leaves.
+            document.documentElement.dataset.headerHidden = String(hide);
           },
         })
       : null;
 
     return () => {
       headerTrigger?.kill();
+      delete document.documentElement.dataset.headerHidden;
       gsap.ticker.remove(tick);
       lenis.destroy();
     };

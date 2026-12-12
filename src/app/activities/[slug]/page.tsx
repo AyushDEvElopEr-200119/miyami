@@ -92,7 +92,7 @@ export default async function ActivityPage({ params }: PageProps<"/activities/[s
         <div className="grid gap-10 lg:grid-cols-[1fr_370px] [&>*]:min-w-0">
           <div className="space-y-20">
             {/* ===== Overview ===== */}
-            <section id="overview" className="scroll-mt-40">
+            <section id="overview" className="scroll-mt-36">
               <StatCards
                 stats={[
                   { icon: Star, value: `${a.rating.toFixed(1)} / 5`, label: `${a.reviews.toLocaleString("en-US")} reviews` },
@@ -142,13 +142,13 @@ export default async function ActivityPage({ params }: PageProps<"/activities/[s
             </section>
 
             {/* ===== Times & tickets ===== */}
-            <section id="options" className="scroll-mt-40">
+            <section id="options" className="scroll-mt-36">
               <SectionHead kicker="Times & tickets" title="Pick your time" sub={`Sat, Dec 19 · ${ADULTS} adults · prices per adult incl. taxes & fees`} />
               <OptionCards items={departures} qty={ADULTS} qtyLabel={`${ADULTS} adults`} unit="/ adult" checkoutBase={checkoutBase} cta="Book this time" />
             </section>
 
             {/* ===== Reviews ===== */}
-            <section id="reviews" className="scroll-mt-40">
+            <section id="reviews" className="scroll-mt-36">
               <SectionHead kicker="Reviews" title="What travelers say" />
               <ReviewsBlock
                 score={a.rating}
@@ -169,7 +169,7 @@ export default async function ActivityPage({ params }: PageProps<"/activities/[s
             </section>
 
             {/* ===== Before you go ===== */}
-            <section id="policies" className="scroll-mt-40">
+            <section id="policies" className="scroll-mt-36">
               <SectionHead kicker="Policies" title="Before you go" />
               <PoliciesBlock
                 start={{ label: "Starts", value: "Sat, Dec 19", sub: sunset ? "5:30 PM" : "9:00 AM" }}
@@ -184,13 +184,13 @@ export default async function ActivityPage({ params }: PageProps<"/activities/[s
             </section>
 
             {/* ===== FAQs ===== */}
-            <section id="faqs" className="scroll-mt-40">
+            <section id="faqs" className="scroll-mt-36">
               <SectionHead kicker="FAQs" title="Questions about this experience" />
               <FaqSearch faqs={faqs} />
             </section>
           </div>
 
-          <aside className="lg:sticky lg:top-40 lg:self-start">
+          <aside className="lg:sticky lg:top-36 lg:transition-[top] lg:duration-500 lg:ease-[cubic-bezier(0.215,0.61,0.355,1)] lg:[[data-header-hidden=true]_&]:top-20 lg:self-start">
             <BookingCard
               price={withFees(a.price)}
               originalPrice={a.originalPrice ? withFees(a.originalPrice) : undefined}

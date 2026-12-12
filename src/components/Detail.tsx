@@ -278,13 +278,16 @@ export function SectionTabs({ tabs }: { tabs: { id: string; label: string }[] })
   }, [tabs]);
 
   return (
-    <div className="sticky top-[5.5rem] z-30 border-b border-line bg-canvas/90 backdrop-blur-md">
-      <nav aria-label="Sections" className="no-scrollbar mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 py-2 sm:px-6">
+    <div className="pointer-events-none sticky top-[5.25rem] z-30 transition-[top] duration-500 ease-[cubic-bezier(0.215,0.61,0.355,1)] [[data-header-hidden=true]_&]:top-3 mx-auto mt-4 max-w-7xl px-3 sm:px-6">
+      <nav
+        aria-label="Sections"
+        className="no-scrollbar pointer-events-auto flex w-fit max-w-full gap-1 overflow-x-auto rounded-full border border-white/60 bg-paper/90 p-1 shadow-lg shadow-brand-950/10 backdrop-blur-md"
+      >
         {tabs.map((t) => (
           <a
             key={t.id}
             href={`#${t.id}`}
-            className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition ${active === t.id ? "bg-ink text-white" : "text-ink/70 hover:bg-paper hover:text-ink"}`}
+            className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold transition ${active === t.id ? "bg-ink text-white" : "text-ink/70 hover:bg-paper hover:text-ink"}`}
           >
             {t.label}
           </a>

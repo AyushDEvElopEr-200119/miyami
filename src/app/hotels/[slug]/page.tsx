@@ -130,7 +130,7 @@ export default async function HotelPage({ params }: PageProps<"/hotels/[slug]">)
         <div className="grid gap-10 lg:grid-cols-[1fr_370px] [&>*]:min-w-0">
           <div className="space-y-20">
             {/* ===== Overview ===== */}
-            <section id="overview" className="scroll-mt-40">
+            <section id="overview" className="scroll-mt-36">
               <StatCards
                 stats={[
                   { icon: Star, value: hotel.rating.toFixed(1), label: `${ratingLabel(hotel.rating)} · ${hotel.reviews.toLocaleString("en-US")} reviews` },
@@ -171,7 +171,7 @@ export default async function HotelPage({ params }: PageProps<"/hotels/[slug]">)
             </section>
 
             {/* ===== Rooms ===== */}
-            <section id="rooms" className="scroll-mt-40">
+            <section id="rooms" className="scroll-mt-36">
               <SectionHead
                 kicker="Rooms"
                 title="Pick your room"
@@ -181,7 +181,7 @@ export default async function HotelPage({ params }: PageProps<"/hotels/[slug]">)
             </section>
 
             {/* ===== Reviews ===== */}
-            <section id="reviews" className="scroll-mt-40">
+            <section id="reviews" className="scroll-mt-36">
               <SectionHead kicker="Reviews" title="What guests say" />
               <ReviewsBlock
                 score={hotel.rating}
@@ -202,7 +202,7 @@ export default async function HotelPage({ params }: PageProps<"/hotels/[slug]">)
             </section>
 
             {/* ===== Policies ===== */}
-            <section id="policies" className="scroll-mt-40">
+            <section id="policies" className="scroll-mt-36">
               <SectionHead kicker="Policies" title="Before you go" />
               <PoliciesBlock
                 start={{ label: "Check-in", value: "Fri, Dec 18", sub: "From 3:00 PM" }}
@@ -217,14 +217,14 @@ export default async function HotelPage({ params }: PageProps<"/hotels/[slug]">)
             </section>
 
             {/* ===== FAQs ===== */}
-            <section id="faqs" className="scroll-mt-40">
+            <section id="faqs" className="scroll-mt-36">
               <SectionHead kicker="FAQs" title={`Questions about ${hotel.name}`} />
               <FaqSearch faqs={faqs} />
             </section>
           </div>
 
           {/* ===== Booking card ===== */}
-          <aside className="lg:sticky lg:top-40 lg:self-start">
+          <aside className="lg:sticky lg:top-36 lg:transition-[top] lg:duration-500 lg:ease-[cubic-bezier(0.215,0.61,0.355,1)] lg:[[data-header-hidden=true]_&]:top-20 lg:self-start">
             <BookingCard
               price={perNight(hotel.price)}
               originalPrice={hotel.originalPrice ? perNight(hotel.originalPrice) : undefined}

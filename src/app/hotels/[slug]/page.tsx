@@ -124,6 +124,8 @@ export default async function HotelPage({ params }: PageProps<"/hotels/[slug]">)
         reviews={hotel.reviews}
         back={{ href: "/hotels", label: "Back to stays" }}
       />
+      {/* The tabs stay pinned only while this block is on screen. */}
+      <div>
       <SectionTabs tabs={tabs} />
 
       <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6">
@@ -224,7 +226,7 @@ export default async function HotelPage({ params }: PageProps<"/hotels/[slug]">)
           </div>
 
           {/* ===== Booking card ===== */}
-          <aside className="lg:sticky lg:top-36 lg:transition-[top] lg:duration-500 lg:ease-[cubic-bezier(0.215,0.61,0.355,1)] lg:[[data-header-hidden=true]_&]:top-20 lg:self-start">
+          <aside className="lg:sticky lg:top-40 lg:self-start">
             <BookingCard
               price={perNight(hotel.price)}
               originalPrice={hotel.originalPrice ? perNight(hotel.originalPrice) : undefined}
@@ -250,6 +252,7 @@ export default async function HotelPage({ params }: PageProps<"/hotels/[slug]">)
               ))}
           </div>
         </section>
+      </div>
       </div>
       <ClosingCta title="Ready to find your perfect stay?" href="/hotels" cta="Start searching" />
       <PageMotion />

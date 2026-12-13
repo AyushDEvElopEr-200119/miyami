@@ -152,7 +152,7 @@ export default function CheckoutForm() {
       </div>
 
       <aside>
-        <div className="sticky top-24 rounded-3xl border border-line">
+        <div className="sticky top-28 rounded-3xl border border-line">
           <div className="relative aspect-video overflow-hidden rounded-t-3xl">
             <Image src={item.image} alt={item.title} fill sizes="400px" className="object-cover" />
           </div>

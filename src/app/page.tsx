@@ -44,7 +44,7 @@ export default function Home() {
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <div>
             <Kicker>Browse by vibe</Kicker>
-            <h2 className="mt-4 text-5xl sm:text-6xl">What&apos;s your <em className="font-normal text-sea-600">beach mood?</em></h2>
+            <h2 className="mt-4 text-5xl sm:text-6xl">What&apos;s your <em className="font-normal text-brand-600">beach mood?</em></h2>
           </div>
           <p className="max-w-sm text-muted">From sunrise yoga to rooftop cocktails — start with how you want your trip to feel.</p>
         </div>
@@ -76,7 +76,7 @@ export default function Home() {
           <div className="flex flex-col justify-center lg:col-span-5">
             <Kicker>Destination of the month</Kicker>
             <h2 className="mt-5 text-5xl leading-[1.02] sm:text-6xl">
-              Miami, <em className="font-normal text-sea-600">always in season.</em>
+              Miami, <em className="font-normal text-brand-600">always in season.</em>
             </h2>
             <p data-reveal className="mt-6 text-lg leading-relaxed text-ink/75">
               While the rest of the country bundles up, South Beach is all 77°F afternoons, glassy turquoise water and pastel Art Deco
@@ -110,7 +110,7 @@ export default function Home() {
           <div>
             <Kicker>Stays</Kicker>
             <h2 className="mt-4 text-5xl sm:text-6xl">
-              Hotels we&apos;d <em className="font-normal text-sea-600">book ourselves.</em>
+              Hotels we&apos;d <em className="font-normal text-brand-600">book ourselves.</em>
             </h2>
           </div>
           <Link href="/hotels" className="flex items-center gap-2 rounded-full border border-ink px-6 py-3 font-semibold hover:bg-ink hover:text-white">
@@ -131,7 +131,7 @@ export default function Home() {
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <div>
             <Kicker>Neighborhood guide</Kicker>
-            <h2 className="mt-4 text-5xl sm:text-6xl">Find your corner <em className="font-normal text-sea-600">of Miami.</em></h2>
+            <h2 className="mt-4 text-5xl sm:text-6xl">Find your corner <em className="font-normal text-brand-600">of Miami.</em></h2>
           </div>
           <p className="max-w-sm text-muted">Five neighborhoods, five completely different trips. Tap through to find yours.</p>
         </div>
@@ -147,7 +147,7 @@ export default function Home() {
             <Kicker>Itinerary idea</Kicker>
           </div>
           <h2 className="mt-4 text-5xl sm:text-6xl">
-            A perfect day <em className="font-normal text-sea-600">in Miami.</em>
+            A perfect day <em className="font-normal text-brand-600">in Miami.</em>
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-muted">Sunrise to neon — five experiences you can book in one checkout.</p>
         </div>
@@ -160,7 +160,7 @@ export default function Home() {
       </section>
 
       {/* ================= EXPERIENCES (bento) ================= */}
-      <section className="bg-ocean relative mt-32 py-28 text-white">
+      <section className="bg-royal relative mt-32 py-28 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
             <div>
@@ -189,7 +189,7 @@ export default function Home() {
         <div className="mb-12 max-w-2xl">
           <Kicker>Trip planner</Kicker>
           <h2 className="mt-4 text-5xl sm:text-6xl">
-            What&apos;s your <em className="font-normal text-sea-600">number?</em>
+            What&apos;s your <em className="font-normal text-brand-600">number?</em>
           </h2>
           <p className="mt-4 text-lg text-muted">Slide to set a budget. We&apos;ll show weekend getaways — hotel plus an experience — that fit it.</p>
         </div>
@@ -205,7 +205,7 @@ export default function Home() {
             <Kicker>BooyahBucks rewards</Kicker>
           </div>
           <h2 className="mt-4 text-5xl sm:text-6xl">
-            Travel more. <em className="font-normal text-sea-600">Earn more.</em>
+            Travel more. <em className="font-normal text-brand-600">Earn more.</em>
           </h2>
         </div>
         <RewardsTiers />
@@ -216,7 +216,7 @@ export default function Home() {
         <div className="mb-12">
           <Kicker>Destinations</Kicker>
           <h2 className="mt-4 text-5xl sm:text-6xl">
-            Beyond Miami, <em className="font-normal text-sea-600">coast to coast.</em>
+            Beyond Miami, <em className="font-normal text-brand-600">coast to coast.</em>
           </h2>
         </div>
         <div data-reveal>
@@ -230,7 +230,7 @@ export default function Home() {
           <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
             <div>
               <Kicker>Traveler reviews</Kicker>
-              <h2 className="mt-4 text-5xl sm:text-6xl">96,000+ trips. <em className="font-normal text-sea-600">4.8 stars.</em></h2>
+              <h2 className="mt-4 text-5xl sm:text-6xl">96,000+ trips. <em className="font-normal text-brand-600">4.8 stars.</em></h2>
             </div>
           </div>
         </div>

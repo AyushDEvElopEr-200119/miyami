@@ -9,7 +9,7 @@ export function SectionHead({ kicker, title, sub, action }: { kicker: string; ti
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-sea-700">{kicker}</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-brand-600">{kicker}</p>
         <h2 className="mt-2 text-3xl font-semibold text-ink sm:text-4xl">{title}</h2>
         {sub && <p className="mt-1 text-muted">{sub}</p>}
       </div>
@@ -23,7 +23,7 @@ export function StatCards({ stats }: { stats: { icon: React.ElementType; value: 
     <div data-stagger className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       {stats.map(({ icon: Icon, value, label }) => (
         <div key={label} className="rounded-2xl bg-paper p-4">
-          <Icon className="size-5 text-sea-600" />
+          <Icon className="size-5 text-brand-600" />
           <p className="mt-3 font-display text-2xl font-semibold">{value}</p>
           <p className="text-xs text-muted">{label}</p>
         </div>
@@ -51,7 +51,7 @@ export function MapCard({ city, address, nearby }: { city: string; address: stri
   return (
     <div>
       <p className="flex items-center gap-2 text-sm text-ink/80">
-        <MapPin className="size-4 text-sea-600" /> {address}
+        <MapPin className="size-4 text-brand-600" /> {address}
       </p>
       <div className="relative mt-3 h-80 overflow-hidden rounded-[1.75rem] bg-sea-100">
         <iframe title={`Map of ${address}`} src={src} loading="lazy" className="absolute inset-0 h-full w-full border-0 grayscale-[30%]" />
@@ -101,7 +101,7 @@ export function ReviewsBlock({
   return (
     <>
       <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
-        <div className="bg-ocean flex flex-col items-center justify-center rounded-[1.75rem] p-6 text-white">
+        <div className="bg-royal flex flex-col items-center justify-center rounded-[1.75rem] p-6 text-white">
           <div className="relative size-36">
             <svg viewBox="0 0 120 120" className="absolute inset-0 -rotate-90" aria-hidden>
               <circle cx="60" cy="60" r={r} fill="none" stroke="rgba(255,255,255,.15)" strokeWidth="10" />
@@ -119,15 +119,15 @@ export function ReviewsBlock({
               <p className="font-display text-2xl font-semibold">{k.value.toFixed(1)}</p>
               <p className="text-sm text-muted">{k.name}</p>
               <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-line">
-                <div className="h-full rounded-full bg-sea-500" style={{ width: `${(k.value / outOf) * 100}%` }} />
+                <div className="h-full rounded-full bg-brand-500" style={{ width: `${(k.value / outOf) * 100}%` }} />
               </div>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="mt-4 rounded-[1.75rem] border border-sea-300 bg-sea-100/60 p-5">
-        <p className="flex items-center gap-2 text-sm font-semibold text-sea-800">
+      <div className="mt-4 rounded-[1.75rem] border border-brand-200 bg-brand-50 p-5">
+        <p className="flex items-center gap-2 text-sm font-semibold text-brand-800">
           <Sparkles className="size-4" /> Summary of recent guest reviews
         </p>
         <p className="mt-2 leading-relaxed text-ink/80">{summary}</p>
@@ -137,7 +137,7 @@ export function ReviewsBlock({
         {reviews.map((rv) => (
           <figure key={rv.name} className="rounded-[1.5rem] bg-paper p-5">
             <div className="flex items-center justify-between">
-              <span className="flex items-center gap-1 rounded-lg bg-sea-600 px-2 py-0.5 text-sm font-bold text-white">
+              <span className="flex items-center gap-1 rounded-lg bg-brand-700 px-2 py-0.5 text-sm font-bold text-white">
                 {rv.score} <Star className="size-3 fill-current" />
               </span>
               <span className="text-xs text-muted">{rv.date}</span>
@@ -160,7 +160,7 @@ export function ReviewsBlock({
         ))}
       </div>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-        <button type="button" className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white hover:bg-black">
+        <button type="button" className="rounded-full bg-brand-800 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-900">
           Read all {count.toLocaleString("en-US")} reviews
         </button>
         <p className="text-xs text-muted">Only verified BooyahGo guests can leave a review.</p>
@@ -182,9 +182,9 @@ export function PoliciesBlock({
 }) {
   return (
     <>
-      <div className="bg-ocean flex items-center gap-4 rounded-[1.75rem] p-6 text-white">
+      <div className="bg-royal flex items-center gap-4 rounded-[1.75rem] p-6 text-white">
         <div className="flex-1">
-          <CalendarCheck className="size-5 text-sea-300" />
+          <CalendarCheck className="size-5 text-brand-200" />
           <p className="mt-2 text-xs uppercase tracking-widest text-white/60">{start.label}</p>
           <p className="font-display text-2xl font-semibold">{start.value}</p>
           <p className="text-sm text-white/70">{start.sub}</p>
@@ -195,7 +195,7 @@ export function PoliciesBlock({
           <span className="h-px flex-1 border-t border-dashed border-white/30" />
         </div>
         <div className="flex-1 text-right">
-          <CalendarX className="ml-auto size-5 text-sea-300" />
+          <CalendarX className="ml-auto size-5 text-brand-200" />
           <p className="mt-2 text-xs uppercase tracking-widest text-white/60">{end.label}</p>
           <p className="font-display text-2xl font-semibold">{end.value}</p>
           <p className="text-sm text-white/70">{end.sub}</p>
@@ -204,7 +204,7 @@ export function PoliciesBlock({
       <div data-stagger className="mt-4 grid gap-4 sm:grid-cols-3">
         {cards.map((c) => (
           <div key={c.title} className="rounded-[1.5rem] bg-paper p-5">
-            <Info className="size-5 text-sea-600" />
+            <Info className="size-5 text-brand-600" />
             <p className="mt-3 font-semibold">{c.title}</p>
             <p className="mt-1 text-sm leading-relaxed text-muted">{c.text}</p>
           </div>
@@ -218,7 +218,7 @@ export function ClosingCta({ title, href, cta }: { title: string; href: string; 
   return (
     <section className="relative mt-24 overflow-hidden">
       <Image src={img("1504681869696-d977211a5f4c", 2000)} alt="" fill sizes="100vw" className="object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-r from-sea-900/90 via-sea-900/60 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-brand-950/90 via-brand-900/60 to-transparent" />
       <div className="relative mx-auto max-w-7xl px-4 py-24 text-white sm:px-6">
         <h2 className="max-w-md text-4xl font-semibold sm:text-5xl">{title}</h2>
         <Link href={href} className="mt-8 inline-flex items-center gap-2 rounded-full bg-paper px-6 py-3.5 font-semibold text-ink hover:bg-white">

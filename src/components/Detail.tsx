@@ -72,13 +72,13 @@ export function PhotoHero({
 
   return (
     <>
-      <section className="relative -mt-[5.5rem] h-[560px] overflow-hidden bg-sea-900 text-white sm:h-[600px]">
+      <section className="relative h-[500px] overflow-hidden bg-brand-950 text-white sm:h-[540px]">
         <button type="button" onClick={() => setOpen(0)} aria-label="Open photo gallery" className="absolute inset-0 block">
           <Image src={images[0]} alt={title} fill priority sizes="100vw" className="object-cover" />
         </button>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-sea-900 via-sea-900/40 to-sea-900/50" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-900 via-brand-900/40 to-brand-900/50" />
 
-        <div className="relative mx-auto flex h-full max-w-7xl flex-col px-4 pb-10 pt-28 sm:px-6">
+        <div className="relative mx-auto flex h-full max-w-7xl flex-col px-4 pb-10 pt-6 sm:px-6">
           <div className="flex items-center justify-between">
             <Link href={back.href} className="flex items-center gap-2 rounded-full bg-paper/95 px-4 py-2 text-sm font-semibold text-ink shadow hover:bg-white">
               <ArrowLeft className="size-4" /> {back.label}
@@ -112,7 +112,7 @@ export function PhotoHero({
                 {title}
               </h1>
               <div data-hero-fade className="mt-5 flex items-center gap-3">
-                <span className="grid h-11 min-w-11 place-items-center rounded-xl bg-sea-500 px-2 font-bold">{rating}</span>
+                <span className="grid h-11 min-w-11 place-items-center rounded-xl bg-brand-500 px-2 font-bold">{rating}</span>
                 <div className="leading-tight">
                   <p className="font-bold">{ratingText}</p>
                   <p className="text-sm text-white/75">{reviews.toLocaleString("en-US")} verified reviews</p>
@@ -174,7 +174,7 @@ function Lightbox({ images, title, start, onClose }: { images: string[]; title: 
   }, [i]);
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={`${title} photos`} data-lenis-prevent className="fixed inset-0 z-[100] flex flex-col bg-sea-900/95 text-white backdrop-blur-md">
+    <div role="dialog" aria-modal="true" aria-label={`${title} photos`} data-lenis-prevent className="fixed inset-0 z-[100] flex flex-col bg-brand-900/95 text-white backdrop-blur-md">
       <div className="flex items-center gap-4 px-4 py-4 sm:px-8">
         <p className="min-w-0 flex-1 truncate font-display text-lg font-semibold">{title}</p>
         <span className="text-sm tabular-nums text-white/70">
@@ -280,7 +280,7 @@ export function SectionTabs({ tabs }: { tabs: { id: string; label: string }[] })
   }, [tabs]);
 
   return (
-    <div className="pointer-events-none sticky top-[5.25rem] z-30 transition-[top] duration-500 ease-[cubic-bezier(0.215,0.61,0.355,1)] [[data-header-hidden=true]_&]:top-3 mx-auto mt-4 max-w-7xl px-3 sm:px-6">
+    <div className="pointer-events-none sticky top-[calc(4rem+11px)] z-30 md:top-[calc(5rem+11px)] mx-auto mt-4 max-w-7xl px-3 sm:px-6">
       <nav
         aria-label="Sections"
         className="no-scrollbar pointer-events-auto flex w-fit max-w-full gap-1 overflow-x-auto rounded-full border border-white/60 bg-paper/90 p-1 shadow-lg shadow-brand-950/10 backdrop-blur-md"
@@ -289,7 +289,7 @@ export function SectionTabs({ tabs }: { tabs: { id: string; label: string }[] })
           <a
             key={t.id}
             href={`#${t.id}`}
-            className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold transition ${active === t.id ? "bg-ink text-white" : "text-ink/70 hover:bg-paper hover:text-ink"}`}
+            className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold transition ${active === t.id ? "bg-brand-800 text-white shadow-md shadow-brand-800/25" : "text-ink/70 hover:bg-brand-50 hover:text-brand-800"}`}
           >
             {t.label}
           </a>
@@ -377,7 +377,7 @@ function OptionCard({
             const Icon = SPEC_ICONS[s.icon];
             return (
               <li key={s.label} className="flex items-center gap-1.5 rounded-full bg-canvas px-3 py-1.5 text-sm font-medium">
-                <Icon className="size-4 text-sea-600" /> {s.label}
+                <Icon className="size-4 text-brand-600" /> {s.label}
               </li>
             );
           })}
@@ -389,9 +389,9 @@ function OptionCard({
           {item.rates.map((r, i) => (
             <label
               key={r.label}
-              className={`flex cursor-pointer items-center gap-3 rounded-2xl border-2 px-4 py-3 transition ${i === rate ? "border-sea-600 bg-sea-100/40" : "border-line hover:border-sea-300"}`}
+              className={`flex cursor-pointer items-center gap-3 rounded-2xl border-2 px-4 py-3 transition ${i === rate ? "border-brand-600 bg-brand-100/40" : "border-line hover:border-brand-400"}`}
             >
-              <input type="radio" name={item.name} checked={i === rate} onChange={() => setRate(i)} className="size-4 accent-sea-600" />
+              <input type="radio" name={item.name} checked={i === rate} onChange={() => setRate(i)} className="size-4 accent-brand-600" />
               <div className="min-w-0 flex-1">
                 <p className="flex flex-wrap items-center gap-2 font-semibold">
                   {r.label}
@@ -411,7 +411,7 @@ function OptionCard({
           <p>
             <span className="font-display text-2xl font-semibold">{usd(chosen.price * qty)}</span> <span className="text-sm text-muted">total · {qtyLabel}</span>
           </p>
-          <Link href={`${checkoutBase}&option=${encodeURIComponent(`${item.name} · ${chosen.label}`)}`} className="flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white hover:bg-black">
+          <Link href={`${checkoutBase}&option=${encodeURIComponent(`${item.name} · ${chosen.label}`)}`} className="flex items-center gap-2 rounded-full bg-brand-800 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-900">
             {cta} <ArrowRight className="size-4" />
           </Link>
         </div>
@@ -458,17 +458,17 @@ export function BookingCard({
   const countLabel = dateMode === "range" ? `${plural(nights, "night")} total` : qtyLabel;
   const cellLabel = "text-[10px] font-bold uppercase tracking-widest text-muted";
   const dateCell = (label: string, value: string, toggle: () => void, active: boolean, extra = "") => (
-    <button type="button" onClick={toggle} aria-expanded={active} className={`group p-3 text-left transition hover:bg-sea-100/40 ${active ? "bg-sea-100/60" : ""} ${extra}`}>
+    <button type="button" onClick={toggle} aria-expanded={active} className={`group p-3 text-left transition hover:bg-brand-100/40 ${active ? "bg-brand-100/60" : ""} ${extra}`}>
       <span className={`flex items-center justify-between ${cellLabel}`}>
-        {label} <CalendarDays className="size-3.5 text-sea-600" />
+        {label} <CalendarDays className="size-3.5 text-brand-600" />
       </span>
-      <span className="mt-0.5 block font-semibold underline decoration-sea-300 decoration-dashed underline-offset-4 group-hover:decoration-sea-600">{value}</span>
+      <span className="mt-0.5 block font-semibold underline decoration-brand-400 decoration-dashed underline-offset-4 group-hover:decoration-brand-600">{value}</span>
     </button>
   );
 
   return (
-    <div className="rounded-[1.75rem] bg-paper shadow-xl shadow-sea-900/10">
-      <div className="rounded-t-[1.75rem] bg-sea-900 p-6 text-white">
+    <div className="rounded-[1.75rem] bg-paper shadow-xl shadow-brand-900/10">
+      <div className="bg-royal rounded-t-[1.75rem] p-6 text-white">
         <p className="flex items-baseline gap-2">
           {originalPrice && <span className="text-white/60 line-through">{usd(originalPrice)}</span>}
           <span className="font-display text-4xl font-semibold">{usd(price)}</span>
@@ -517,8 +517,8 @@ export function BookingCard({
         <p className="mt-5 text-xs font-bold uppercase tracking-widest text-muted">Compare rates</p>
         <div role="radiogroup" className="mt-2 space-y-2">
           {rates.map((r, i) => (
-            <label key={r.label} className={`flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-2.5 text-sm transition ${i === rate ? "border-sea-600 bg-sea-100/40" : "border-line"}`}>
-              <input type="radio" name="booking-rate" checked={i === rate} onChange={() => setRate(i)} className="accent-sea-600" />
+            <label key={r.label} className={`flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-2.5 text-sm transition ${i === rate ? "border-brand-600 bg-brand-100/40" : "border-line"}`}>
+              <input type="radio" name="booking-rate" checked={i === rate} onChange={() => setRate(i)} className="accent-brand-600" />
               <span className="flex-1">
                 <span className="block font-semibold">{r.label}</span>
                 <span className="block text-xs text-muted">{r.perks[0]}</span>
@@ -554,12 +554,12 @@ export function BookingCard({
             aria-checked={track}
             aria-label="Track price"
             onClick={() => setTrack(!track)}
-            className={`relative h-6 w-10 shrink-0 rounded-full transition-colors ${track ? "bg-sea-600" : "bg-line"}`}
+            className={`relative h-6 w-10 shrink-0 rounded-full transition-colors ${track ? "bg-brand-600" : "bg-line"}`}
           >
             <span className={`absolute top-0.5 size-5 rounded-full bg-white shadow transition-all ${track ? "left-[18px]" : "left-0.5"}`} />
           </button>
         </div>
-        <Link href="/signin" className="mt-3 flex items-center justify-center gap-2 text-sm font-semibold text-sea-700 hover:underline">
+        <Link href="/signin" className="mt-3 flex items-center justify-center gap-2 text-sm font-semibold text-brand-700 hover:underline">
           <Lock className="size-3.5" /> Sign in to see member prices
         </Link>
       </div>
@@ -582,7 +582,7 @@ export function FaqSearch({ faqs }: { faqs: { q: string; a: string }[] }) {
           value={term}
           onChange={(e) => setTerm(e.target.value)}
           placeholder="Search questions"
-          className="w-full rounded-full border border-line bg-paper py-3 pl-11 pr-4 outline-none focus:border-sea-500 focus:ring-4 focus:ring-sea-100"
+          className="w-full rounded-full border border-line bg-paper py-3 pl-11 pr-4 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
         />
       </label>
       <ul className="mt-4 space-y-2">
@@ -591,7 +591,7 @@ export function FaqSearch({ faqs }: { faqs: { q: string; a: string }[] }) {
           return (
             <li key={f.q} className={`rounded-2xl transition ${isOpen ? "bg-paper shadow-sm" : "bg-paper/60"}`}>
               <button type="button" onClick={() => setOpen(isOpen ? -1 : i)} aria-expanded={isOpen} className="flex w-full items-center gap-4 px-5 py-4 text-left">
-                <span className="font-mono text-xs font-bold text-sea-600">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-mono text-xs font-bold text-brand-600">{String(i + 1).padStart(2, "0")}</span>
                 <span className="flex-1 font-semibold">{f.q}</span>
                 <ChevronDown className={`size-4 shrink-0 transition ${isOpen ? "rotate-180" : ""}`} />
               </button>

@@ -14,9 +14,9 @@ export default function ActivitiesPage() {
   const from = Math.min(...activities.map((a) => a.price));
   return (
     <>
-      <section className="relative -mt-[5.5rem] overflow-hidden bg-sea-900 pb-16 pt-36 text-white">
+      <section className="relative overflow-hidden bg-brand-950 pb-16 pt-14 text-white">
         <Image src={img("1504681869696-d977211a5f4c", 2000)} alt="" fill priority sizes="100vw" className="object-cover opacity-40" />
-        <div className="absolute inset-0 bg-gradient-to-r from-sea-900 via-sea-900/70 to-sea-900/20" />
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-950 via-brand-900/70 to-brand-800/20" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-white/70">
             <Link href="/" className="hover:text-white">

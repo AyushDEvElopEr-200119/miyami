@@ -87,6 +87,8 @@ export default async function ActivityPage({ params }: PageProps<"/activities/[s
         reviews={a.reviews}
         back={{ href: "/activities", label: "Back to things to do" }}
       />
+      {/* The tabs stay pinned only while this block is on screen. */}
+      <div>
       <SectionTabs tabs={tabs} />
 
       <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6">
@@ -191,7 +193,7 @@ export default async function ActivityPage({ params }: PageProps<"/activities/[s
             </section>
           </div>
 
-          <aside className="lg:sticky lg:top-36 lg:transition-[top] lg:duration-500 lg:ease-[cubic-bezier(0.215,0.61,0.355,1)] lg:[[data-header-hidden=true]_&]:top-20 lg:self-start">
+          <aside className="lg:sticky lg:top-40 lg:self-start">
             <BookingCard
               price={withFees(a.price)}
               originalPrice={a.originalPrice ? withFees(a.originalPrice) : undefined}
@@ -223,6 +225,7 @@ export default async function ActivityPage({ params }: PageProps<"/activities/[s
               ))}
           </div>
         </section>
+      </div>
       </div>
       <ClosingCta title="Ready for your next adventure?" href="/activities" cta="Explore things to do" />
       <PageMotion />

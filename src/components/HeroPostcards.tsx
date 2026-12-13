@@ -175,7 +175,7 @@ export default function HeroPostcards() {
           hovering.current = false;
           timer.current?.resume();
         }}
-        className="relative h-[calc(100svh-4.5rem)] min-h-[640px] origin-top overflow-hidden bg-sea-900 text-white"
+        className="relative h-[calc(100svh-7.5rem)] min-h-[640px] origin-top overflow-hidden bg-sea-900 text-white"
       >
         {/* photos */}
         <div data-hp-parallax className="absolute inset-0">

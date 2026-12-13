@@ -10,7 +10,7 @@ const cols = [
 
 export default function Footer() {
   return (
-    <footer className="mt-24 bg-sea-900 text-white/80">
+    <footer className="mt-24 bg-gradient-to-b from-brand-800 to-brand-950 text-white/80">
       <div className="bg-sunset h-1.5" />
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-5">
         <div className="md:col-span-2">
@@ -21,7 +21,7 @@ export default function Footer() {
           <a href="tel:18002669242" className="mt-6 inline-flex items-center gap-2 font-semibold text-white">
             <Phone className="size-4" /> 1-800-BOOYAHGO
           </a>
-          <p className="mt-1 text-xs text-white/60">24/7 U.S.-based customer support</p>
+          <p className="mt-1 text-xs text-brand-200">24/7 U.S.-based customer support</p>
         </div>
         {cols.map((c) => (
           <div key={c.title}>
@@ -38,8 +38,8 @@ export default function Footer() {
           </div>
         ))}
       </div>
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <div className="border-t border-white/15">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-xs text-brand-200 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>© 2026 BooyahGo, Inc. All rights reserved.</p>
           <div className="flex flex-wrap gap-5">
             <Link href="#">Terms of Use</Link>

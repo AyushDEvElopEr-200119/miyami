@@ -184,12 +184,12 @@ function Month({
           const preview = !end;
           const band = inside
             ? preview
-              ? "bg-sea-100/60"
-              : "bg-sea-100"
+              ? "bg-brand-100/60"
+              : "bg-brand-100"
             : isStart && rangeEnd && rangeEnd !== start
-              ? `bg-gradient-to-r from-transparent from-50% ${preview ? "to-sea-100/60" : "to-sea-100"} to-50%`
+              ? `bg-gradient-to-r from-transparent from-50% ${preview ? "to-brand-100/60" : "to-brand-100"} to-50%`
               : isEnd && start
-                ? `bg-gradient-to-l from-transparent from-50% ${preview ? "to-sea-100/60" : "to-sea-100"} to-50%`
+                ? `bg-gradient-to-l from-transparent from-50% ${preview ? "to-brand-100/60" : "to-brand-100"} to-50%`
                 : "";
           return (
             <div key={d} className={`flex justify-center ${band}`}>
@@ -202,12 +202,12 @@ function Month({
                 aria-label={`${fmtDate(d)}${d === today ? ", today" : ""}`}
                 className={`relative grid size-10 place-items-center rounded-full text-sm font-semibold transition ${
                   selected
-                    ? "bg-sea-900 text-white shadow-md shadow-sea-900/25"
+                    ? "bg-brand-900 text-white shadow-md shadow-brand-900/25"
                     : isEnd
-                      ? "border-2 border-dashed border-sea-600 text-sea-900"
+                      ? "border-2 border-dashed border-brand-600 text-brand-900"
                       : disabled
                         ? "cursor-not-allowed text-ink/25 line-through decoration-ink/20"
-                        : "text-ink hover:bg-sea-100 hover:text-sea-900"
+                        : "text-ink hover:bg-brand-100 hover:text-brand-900"
                 }`}
               >
                 {fromISO(d).getDate()}
@@ -261,7 +261,7 @@ export function Calendar({
         aria-label="Previous month"
         disabled={!canPrev}
         onClick={() => shift(-1)}
-        className="absolute left-0 top-0 grid size-8 place-items-center rounded-full border border-line bg-white transition hover:border-sea-600 disabled:opacity-30"
+        className="absolute left-0 top-0 grid size-8 place-items-center rounded-full border border-line bg-white transition hover:border-brand-600 disabled:opacity-30"
       >
         <ChevronLeft className="size-4" />
       </button>
@@ -270,7 +270,7 @@ export function Calendar({
         aria-label="Next month"
         disabled={!canNext}
         onClick={() => shift(1)}
-        className="absolute right-0 top-0 grid size-8 place-items-center rounded-full border border-line bg-white transition hover:border-sea-600 disabled:opacity-30"
+        className="absolute right-0 top-0 grid size-8 place-items-center rounded-full border border-line bg-white transition hover:border-brand-600 disabled:opacity-30"
       >
         <ChevronRight className="size-4" />
       </button>
@@ -417,11 +417,11 @@ export function DatePicker({
             data-lenis-prevent
             ref={pop}
             style={place as React.CSSProperties}
-            className={`fixed inset-x-0 bottom-0 z-[61] max-h-[88svh] overflow-y-auto rounded-t-[1.75rem] bg-white p-5 text-ink shadow-2xl shadow-sea-900/25 [animation:fadeUp_.25s_ease-out] sm:top-[var(--pt,auto)] sm:right-[var(--pr,auto)] sm:bottom-[var(--pb,auto)] sm:left-[var(--pl,auto)] sm:max-h-[var(--mh,none)] sm:w-max sm:rounded-[1.75rem] sm:p-6 ${align === "center" ? "sm:-translate-x-1/2" : ""}`}
+            className={`fixed inset-x-0 bottom-0 z-[61] max-h-[88svh] overflow-y-auto rounded-t-[1.75rem] bg-white p-5 text-ink shadow-2xl shadow-brand-900/25 [animation:fadeUp_.25s_ease-out] sm:top-[var(--pt,auto)] sm:right-[var(--pr,auto)] sm:bottom-[var(--pb,auto)] sm:left-[var(--pl,auto)] sm:max-h-[var(--mh,none)] sm:w-max sm:rounded-[1.75rem] sm:p-6 ${align === "center" ? "sm:-translate-x-1/2" : ""}`}
           >
             <div className="mb-4 flex items-start justify-between gap-4">
               <div>
-                <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-sea-600">
+                <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-brand-600">
                   <CalendarDays className="size-3.5" /> {title ?? (mode === "range" ? "Your dates" : "Your date")}
                 </p>
                 <p className="mt-1 font-semibold" aria-live="polite">
@@ -441,7 +441,7 @@ export function DatePicker({
                     key={q.label}
                     type="button"
                     onClick={() => pick(q.value)}
-                    className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${active ? "border-sea-900 bg-sea-900 text-white" : "border-line hover:border-sea-600"}`}
+                    className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${active ? "border-brand-900 bg-brand-900 text-white" : "border-line hover:border-brand-600"}`}
                   >
                     {q.label}
                   </button>
@@ -466,7 +466,7 @@ export function DatePicker({
                   type="button"
                   disabled={!draft.start || (mode === "range" && !draft.end)}
                   onClick={() => commit(draft)}
-                  className="rounded-full bg-sea-900 px-5 py-2 text-sm font-semibold text-white transition hover:bg-sea-800 disabled:opacity-40"
+                  className="rounded-full bg-brand-900 px-5 py-2 text-sm font-semibold text-white transition hover:bg-brand-800 disabled:opacity-40"
                 >
                   Done
                 </button>

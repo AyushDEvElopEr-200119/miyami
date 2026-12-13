@@ -21,7 +21,6 @@
  *   data-count="6"       number counts up from 0
  *   data-marquee="reverse"  ticker running the other way
  *   data-hscroll / data-hscroll-track   pinned horizontal scroll on desktop
- *   data-header          header hides on scroll down, returns on scroll up
  *
  * Everything is skipped for users with prefers-reduced-motion.
  */
@@ -40,7 +39,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 const EASE = "expo.out";
 
 /**
- * Lives in the root layout: Lenis smooth scrolling + the hide-on-scroll header.
+ * Lives in the root layout: Lenis smooth scrolling.
  * Only touches layout-owned DOM, so it can never race page hydration.
  */
 export function SmoothScroll() {
@@ -53,23 +52,8 @@ export function SmoothScroll() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    const header = document.querySelector("[data-header]");
-    const headerTrigger = header
-      ? ScrollTrigger.create({
-          start: 0,
-          end: "max",
-          onUpdate: (self) => {
-            const hide = self.direction === 1 && self.scroll() > 240;
-            gsap.to(header, { yPercent: hide ? -140 : 0, duration: 0.5, ease: "power3.out", overwrite: true });
-            // Lets sticky bars below the header move up into the space it leaves.
-            document.documentElement.dataset.headerHidden = String(hide);
-          },
-        })
-      : null;
 
     return () => {
-      headerTrigger?.kill();
-      delete document.documentElement.dataset.headerHidden;
       gsap.ticker.remove(tick);
       lenis.destroy();
     };

@@ -135,7 +135,7 @@ export function WeatherChart() {
       <div>
         <Kicker>Plan smart</Kicker>
         <h2 className="mt-4 text-4xl sm:text-5xl">
-          When to go to <em className="font-normal text-sea-600">Miami.</em>
+          When to go to <em className="font-normal text-brand-600">Miami.</em>
         </h2>
         <p className="mt-4 text-ink/70">
           December through April is dry season — sunny, low humidity and perfect beach weather. Summer is hot and stormy, with the best hotel deals of the year.
@@ -284,7 +284,7 @@ export function ReviewsWall() {
 export function AppDownload() {
   const cruise = getActivity("south-beach-sunset-catamaran") ?? activities[0];
   return (
-    <div className="bg-ocean relative overflow-hidden rounded-[3rem] px-8 pt-14 text-white sm:px-14 lg:pt-0">
+    <div className="bg-royal relative overflow-hidden rounded-[3rem] px-8 pt-14 text-white sm:px-14 lg:pt-0">
       <div className="absolute -right-24 -top-24 size-96 rounded-full border-[48px] border-white/5" />
       <div className="relative grid items-center gap-12 lg:grid-cols-2">
         <div className="lg:py-16">

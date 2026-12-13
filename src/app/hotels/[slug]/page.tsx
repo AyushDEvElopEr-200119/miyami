@@ -21,6 +21,7 @@ import { ClosingCta, MapCard, PoliciesBlock, ReviewsBlock, SectionHead, StatCard
 import { HotelCard } from "@/components/Cards";
 import { getHotel, hotels, img, ratingLabel, ROOM_PHOTOS } from "@/lib/data";
 import { PageMotion } from "@/components/Motion";
+import { TripText } from "@/components/DatePicker";
 
 // Every slug is prerendered, so blocking navigation is fine here.
 export const instant = false;
@@ -34,7 +35,6 @@ export async function generateMetadata({ params }: PageProps<"/hotels/[slug]">):
   return { title: getHotel(slug)?.name ?? "Hotel" };
 }
 
-const NIGHTS = 2;
 const BREAKFAST = 28; // per night, for 2
 
 const amenityIcon = (a: string) => {
@@ -175,9 +175,9 @@ export default async function HotelPage({ params }: PageProps<"/hotels/[slug]">)
               <SectionHead
                 kicker="Rooms"
                 title="Pick your room"
-                sub={`Fri, Dec 18 – Sun, Dec 20 · ${NIGHTS} nights · 2 adults · prices per night incl. taxes & fees`}
+                sub={<TripText kind="stay" after=" · 2 adults · prices per night incl. taxes & fees" />}
               />
-              <OptionCards items={rooms} qty={NIGHTS} qtyLabel={`${NIGHTS} nights`} unit="/ night" checkoutBase={checkoutBase} cta="Reserve this room" />
+              <OptionCards items={rooms} perNight unit="/ night" checkoutBase={checkoutBase} cta="Reserve this room" />
             </section>
 
             {/* ===== Reviews ===== */}
@@ -205,9 +205,9 @@ export default async function HotelPage({ params }: PageProps<"/hotels/[slug]">)
             <section id="policies" className="scroll-mt-36">
               <SectionHead kicker="Policies" title="Before you go" />
               <PoliciesBlock
-                start={{ label: "Check-in", value: "Fri, Dec 18", sub: "From 3:00 PM" }}
-                end={{ label: "Check-out", value: "Sun, Dec 20", sub: "Before 11:00 AM" }}
-                middle={`${NIGHTS} nights`}
+                start={{ label: "Check-in", value: <TripText kind="checkIn" />, sub: "From 3:00 PM" }}
+                end={{ label: "Check-out", value: <TripText kind="checkOut" />, sub: "Before 11:00 AM" }}
+                middle={<TripText kind="nights" />}
                 cards={[
                   { title: "Check-in instructions", text: "Bring a government-issued photo ID and a credit card for incidentals. Minimum check-in age is 21." },
                   { title: "Good to know", text: "Smoke-free property. Quiet hours 10 PM – 7 AM. Cribs available on request." },
@@ -229,14 +229,9 @@ export default async function HotelPage({ params }: PageProps<"/hotels/[slug]">)
               price={perNight(hotel.price)}
               originalPrice={hotel.originalPrice ? perNight(hotel.originalPrice) : undefined}
               unit="/ night"
-              fields={[
-                { label: "Check-in", value: "Fri, Dec 18" },
-                { label: "Check-out", value: "Sun, Dec 20" },
-                { label: "Guests", value: "2 adults · 1 room" },
-              ]}
+              dateMode="range"
+              extras={[{ label: "Guests", value: "2 adults · 1 room" }]}
               rates={rates(hotel.price)}
-              qty={NIGHTS}
-              qtyLabel={`${NIGHTS} nights total`}
               checkoutBase={checkoutBase}
               defaultItem="Standard King Room"
               perks={[hotel.freeCancellation ? "Free cancellation available" : "Best price guarantee", hotel.payLater ? "Reserve now, pay later" : "Instant confirmation", "You won't be charged yet"]}

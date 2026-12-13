@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { DatePicker, fmtDate, plural, useTrip } from "@/components/DatePicker";
 import { BedDouble, CalendarDays, MapPin, Minus, Plus, Search, Ticket, Users } from "lucide-react";
 
 type Tab = "hotels" | "activities";
@@ -40,6 +41,21 @@ function Counter({ label, sub, value, min, onChange }: { label: string; sub?: st
 const fieldCls =
   "flex flex-1 items-center gap-3 rounded-xl border border-line bg-white px-4 py-3 focus-within:border-brand-600 focus-within:ring-2 focus-within:ring-brand-200";
 
+function DateCell({ label, value, sub, onClick, active }: { label: string; value: string; sub?: string; onClick: () => void; active: boolean }) {
+  return (
+    <button type="button" onClick={onClick} aria-expanded={active} className={`${fieldCls} w-full text-left ${active ? "border-brand-600 ring-2 ring-brand-200" : ""}`}>
+      <CalendarDays className="size-5 shrink-0 text-brand-600" />
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className="text-xs font-semibold text-muted">{label}</span>
+        <span className="truncate font-semibold">
+          {value}
+          {sub && <span className="ml-1.5 text-xs font-medium text-muted">· {sub}</span>}
+        </span>
+      </span>
+    </button>
+  );
+}
+
 export default function SearchBox({ initialTab = "hotels", compact = false }: { initialTab?: Tab; compact?: boolean }) {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>(initialTab);
@@ -48,6 +64,7 @@ export default function SearchBox({ initialTab = "hotels", compact = false }: { 
   const [kids, setKids] = useState(0);
   const [rooms, setRooms] = useState(1);
   const [guestsOpen, setGuestsOpen] = useState(false);
+  const [trip, setTrip, nights] = useTrip();
 
   const guestSummary =
     tab === "hotels"
@@ -98,21 +115,30 @@ export default function SearchBox({ initialTab = "hotels", compact = false }: { 
           </span>
         </label>
 
-        <label className={fieldCls}>
-          <CalendarDays className="size-5 shrink-0 text-brand-600" />
-          <span className="flex flex-1 flex-col">
-            <span className="text-xs font-semibold text-muted">{tab === "hotels" ? "Check-in" : "From"}</span>
-            <input type="date" className="w-full bg-transparent font-semibold outline-none" />
-          </span>
-        </label>
-
-        <label className={fieldCls}>
-          <CalendarDays className="size-5 shrink-0 text-brand-600" />
-          <span className="flex flex-1 flex-col">
-            <span className="text-xs font-semibold text-muted">{tab === "hotels" ? "Check-out" : "To"}</span>
-            <input type="date" className="w-full bg-transparent font-semibold outline-none" />
-          </span>
-        </label>
+        {tab === "hotels" ? (
+          <DatePicker
+            mode="range"
+            title="Check-in – check-out"
+            value={{ start: trip.checkIn, end: trip.checkOut }}
+            onChange={(v) => setTrip({ checkIn: v.start, checkOut: v.end! })}
+            className="flex flex-col gap-2 sm:flex-row lg:flex-[1.7]"
+            trigger={(toggle, isOpen) => (
+              <>
+                <DateCell label="Check-in" value={fmtDate(trip.checkIn)} onClick={toggle} active={isOpen} />
+                <DateCell label="Check-out" value={fmtDate(trip.checkOut)} sub={plural(nights, "night")} onClick={toggle} active={isOpen} />
+              </>
+            )}
+          />
+        ) : (
+          <DatePicker
+            mode="single"
+            title="When are you going?"
+            value={{ start: trip.day, end: null }}
+            onChange={(v) => setTrip({ day: v.start })}
+            className="flex lg:flex-[1.2]"
+            trigger={(toggle, isOpen) => <DateCell label="Date" value={fmtDate(trip.day)} onClick={toggle} active={isOpen} />}
+          />
+        )}
 
         <div className="relative flex-1">
           <button type="button" onClick={() => setGuestsOpen(!guestsOpen)} className={`${fieldCls} w-full text-left`}>

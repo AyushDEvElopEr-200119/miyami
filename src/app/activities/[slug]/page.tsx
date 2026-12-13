@@ -6,6 +6,7 @@ import { ClosingCta, MapCard, PoliciesBlock, ReviewsBlock, SectionHead, StatCard
 import { ActivityCard } from "@/components/Cards";
 import { activities, getActivity } from "@/lib/data";
 import { PageMotion } from "@/components/Motion";
+import { TripText } from "@/components/DatePicker";
 
 // Every slug is prerendered, so blocking navigation is fine here.
 export const instant = false;
@@ -143,7 +144,7 @@ export default async function ActivityPage({ params }: PageProps<"/activities/[s
 
             {/* ===== Times & tickets ===== */}
             <section id="options" className="scroll-mt-36">
-              <SectionHead kicker="Times & tickets" title="Pick your time" sub={`Sat, Dec 19 · ${ADULTS} adults · prices per adult incl. taxes & fees`} />
+              <SectionHead kicker="Times & tickets" title="Pick your time" sub={<TripText kind="day" after={` · ${ADULTS} adults · prices per adult incl. taxes & fees`} />} />
               <OptionCards items={departures} qty={ADULTS} qtyLabel={`${ADULTS} adults`} unit="/ adult" checkoutBase={checkoutBase} cta="Book this time" />
             </section>
 
@@ -172,7 +173,7 @@ export default async function ActivityPage({ params }: PageProps<"/activities/[s
             <section id="policies" className="scroll-mt-36">
               <SectionHead kicker="Policies" title="Before you go" />
               <PoliciesBlock
-                start={{ label: "Starts", value: "Sat, Dec 19", sub: sunset ? "5:30 PM" : "9:00 AM" }}
+                start={{ label: "Starts", value: <TripText kind="day" />, sub: sunset ? "5:30 PM" : "9:00 AM" }}
                 end={{ label: "Duration", value: a.duration, sub: "Ends at the start point" }}
                 middle="Mobile ticket"
                 cards={[
@@ -196,8 +197,8 @@ export default async function ActivityPage({ params }: PageProps<"/activities/[s
               originalPrice={a.originalPrice ? withFees(a.originalPrice) : undefined}
               unit="/ adult"
               note="Taxes & fees included · instant confirmation"
-              fields={[
-                { label: "Date", value: "Sat, Dec 19" },
+              dateMode="single"
+              extras={[
                 { label: "Time", value: sunset ? "5:30 PM" : "9:00 AM" },
                 { label: "Travelers", value: `${ADULTS} adults` },
               ]}

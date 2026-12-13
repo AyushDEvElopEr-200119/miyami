@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { CheckCircle2, CreditCard, Lock, ShieldCheck } from "lucide-react";
+import { CalendarDays, CheckCircle2, CreditCard, Lock, ShieldCheck } from "lucide-react";
+import { DatePicker, fmtDate, plural, useTrip } from "@/components/DatePicker";
 import { getActivity, getHotel, hotels, usd, US_STATES as STATES } from "@/lib/data";
 
 
@@ -27,6 +28,7 @@ export default function CheckoutForm() {
   const option = sp.get("option") ?? (type === "hotel" ? "Standard King Room" : "10:30 AM");
   const [pay, setPay] = useState<"card" | "paypal" | "apple">("card");
   const [done, setDone] = useState(false);
+  const [trip, setTrip, nights] = useTrip();
 
   const hotel = type === "hotel" ? getHotel(slug) ?? hotels[0] : undefined;
   const activity = type === "activity" ? getActivity(slug) : undefined;
@@ -40,7 +42,7 @@ export default function CheckoutForm() {
 
   const item = activity
     ? { title: activity.title, image: activity.images[0], where: `${activity.city}, ${activity.state}`, line1: `${option} · 2 adults`, base: adultPrice * 2, fees: Math.round(adultPrice * 0.08) * 2, qtyLabel: `2 adults × ${usd(adultPrice)}`, cancel: activity.freeCancellation }
-    : { title: hotel!.name, image: hotel!.images[0], where: `${hotel!.city}, ${hotel!.state}`, line1: `${option} · 2 nights · 2 adults`, base: roomRate * 2, fees: hotel!.taxesAndFees * 2, qtyLabel: `2 nights × ${usd(roomRate)}`, cancel: hotel!.freeCancellation };
+    : { title: hotel!.name, image: hotel!.images[0], where: `${hotel!.city}, ${hotel!.state}`, line1: `${option} · ${plural(nights, "night")} · 2 adults`, base: roomRate * nights, fees: hotel!.taxesAndFees * nights, qtyLabel: `${plural(nights, "night")} × ${usd(roomRate)}`, cancel: hotel!.freeCancellation };
 
   const total = item.base + item.fees;
 
@@ -52,6 +54,7 @@ export default function CheckoutForm() {
         <p className="mt-2 text-muted">Confirmation #BG-48213. We&apos;ve emailed your itinerary and receipt.</p>
         <p className="mt-6 font-bold">{item.title}</p>
         <p className="text-sm text-muted">{item.line1}</p>
+        <p className="mt-1 text-sm font-semibold">{activity ? fmtDate(trip.day) : `${fmtDate(trip.checkIn)} – ${fmtDate(trip.checkOut)}`}</p>
         <Link href="/" className="mt-8 inline-block rounded-xl bg-brand-800 px-6 py-3 font-bold text-white">
           Back to home
         </Link>
@@ -149,14 +152,34 @@ export default function CheckoutForm() {
       </div>
 
       <aside>
-        <div className="sticky top-24 overflow-hidden rounded-3xl border border-line">
-          <div className="relative aspect-video">
+        <div className="sticky top-24 rounded-3xl border border-line">
+          <div className="relative aspect-video overflow-hidden rounded-t-3xl">
             <Image src={item.image} alt={item.title} fill sizes="400px" className="object-cover" />
           </div>
           <div className="p-6">
             <p className="text-lg font-extrabold leading-snug">{item.title}</p>
             <p className="text-sm text-muted">{item.where}</p>
             <p className="mt-2 text-sm font-semibold">{item.line1}</p>
+            <DatePicker
+              mode={activity ? "single" : "range"}
+              months={1}
+              align="right"
+              title={activity ? "Choose your date" : "Check-in – check-out"}
+              value={activity ? { start: trip.day, end: null } : { start: trip.checkIn, end: trip.checkOut }}
+              onChange={(v) => (activity ? setTrip({ day: v.start }) : setTrip({ checkIn: v.start, checkOut: v.end! }))}
+              className="mt-3"
+              trigger={(toggle, isOpen) => (
+                <div className="flex items-center gap-3 rounded-2xl bg-canvas p-3 text-sm">
+                  <CalendarDays className="size-5 shrink-0 text-brand-600" />
+                  <span className="flex-1 font-semibold">
+                    {activity ? fmtDate(trip.day) : `${fmtDate(trip.checkIn)} – ${fmtDate(trip.checkOut)}`}
+                  </span>
+                  <button type="button" onClick={toggle} aria-expanded={isOpen} className="rounded-full border border-line bg-white px-3 py-1 text-xs font-bold text-brand-800 hover:border-brand-600">
+                    Change
+                  </button>
+                </div>
+              )}
+            />
             {item.cancel && <p className="mt-2 text-sm font-semibold text-emerald-700">✓ Free cancellation available</p>}
 
             <dl className="mt-5 space-y-2 border-t border-line pt-5 text-sm">

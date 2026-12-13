@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarDays, ChevronRight, Clock, MapPin, Users } from "lucide-react";
+import { Fragment } from "react";
+import { ChevronRight, Clock, MapPin, Users } from "lucide-react";
+import { DateChip } from "@/components/DatePicker";
 import ActivitiesBrowser from "@/components/ActivitiesBrowser";
 import { PageMotion } from "@/components/Motion";
 import { activities, img, usd } from "@/lib/data";
@@ -29,13 +31,15 @@ export default function ActivitiesPage() {
           <div data-hero-fade className="mt-6 flex flex-wrap gap-2.5 text-sm font-semibold">
             {[
               { icon: MapPin, text: "Miami + all 50 states" },
-              { icon: CalendarDays, text: "Any dates" },
               { icon: Clock, text: "75 min – full day" },
               { icon: Users, text: "2 adults" },
-            ].map(({ icon: Icon, text }) => (
-              <span key={text} className="flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 backdrop-blur">
-                <Icon className="size-4" /> {text}
-              </span>
+            ].map(({ icon: Icon, text }, i) => (
+              <Fragment key={text}>
+                <span className="flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 backdrop-blur">
+                  <Icon className="size-4" /> {text}
+                </span>
+                {i === 0 && <DateChip className="flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 backdrop-blur transition hover:bg-white/20" />}
+              </Fragment>
             ))}
             <span className="rounded-full bg-paper px-4 py-2 text-ink">
               {activities.length} experiences from {usd(from)}

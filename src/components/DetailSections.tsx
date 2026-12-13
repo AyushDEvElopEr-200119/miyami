@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarCheck, CalendarX, ExternalLink, Info, MapPin, Sparkles, Star } from "lucide-react";
 import { img } from "@/lib/data";
 
-export function SectionHead({ kicker, title, sub, action }: { kicker: string; title: string; sub?: string; action?: React.ReactNode }) {
+export function SectionHead({ kicker, title, sub, action }: { kicker: string; title: string; sub?: React.ReactNode; action?: React.ReactNode }) {
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
@@ -175,9 +175,9 @@ export function PoliciesBlock({
   middle,
   cards,
 }: {
-  start: { label: string; value: string; sub: string };
-  end: { label: string; value: string; sub: string };
-  middle: string;
+  start: { label: string; value: React.ReactNode; sub: string };
+  end: { label: string; value: React.ReactNode; sub: string };
+  middle: React.ReactNode;
   cards: { title: string; text: string }[];
 }) {
   return (

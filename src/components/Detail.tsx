@@ -7,11 +7,13 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { DatePicker, fmtDate, plural, useTrip } from "@/components/DatePicker";
 import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
+  CalendarDays,
   BedDouble,
   Check,
   ChevronDown,
@@ -311,18 +313,24 @@ export function OptionCards({
   unit,
   checkoutBase,
   cta,
+  perNight = false,
 }: {
   items: OptionItem[];
-  qty: number;
-  qtyLabel: string;
+  qty?: number;
+  qtyLabel?: string;
   unit: string;
   checkoutBase: string;
   cta: string;
+  /** Multiply by the nights picked in the calendar (hotels). */
+  perNight?: boolean;
 }) {
+  const [, , nights] = useTrip();
+  const count = perNight ? nights : (qty ?? 1);
+  const countLabel = perNight ? plural(nights, "night") : (qtyLabel ?? "");
   return (
     <div className="space-y-5">
       {items.map((item) => (
-        <OptionCard key={item.name} item={item} qty={qty} qtyLabel={qtyLabel} unit={unit} checkoutBase={checkoutBase} cta={cta} />
+        <OptionCard key={item.name} item={item} qty={count} qtyLabel={countLabel} unit={unit} checkoutBase={checkoutBase} cta={cta} />
       ))}
     </div>
   );
@@ -418,7 +426,8 @@ export function BookingCard({
   price,
   originalPrice,
   unit,
-  fields,
+  dateMode,
+  extras,
   rates,
   qty,
   qtyLabel,
@@ -430,10 +439,12 @@ export function BookingCard({
   price: number;
   originalPrice?: number;
   unit: string;
-  fields: { label: string; value: string }[];
+  /** "range" = check-in/check-out (hotels, priced per night); "single" = one day. */
+  dateMode: "range" | "single";
+  extras: { label: string; value: string }[];
   rates: Rate[];
-  qty: number;
-  qtyLabel: string;
+  qty?: number;
+  qtyLabel?: string;
   checkoutBase: string;
   defaultItem: string;
   perks: string[];
@@ -441,11 +452,23 @@ export function BookingCard({
 }) {
   const [rate, setRate] = useState(0);
   const [track, setTrack] = useState(false);
+  const [trip, setTrip, nights] = useTrip();
   const chosen = rates[rate];
+  const count = dateMode === "range" ? nights : (qty ?? 1);
+  const countLabel = dateMode === "range" ? `${plural(nights, "night")} total` : qtyLabel;
+  const cellLabel = "text-[10px] font-bold uppercase tracking-widest text-muted";
+  const dateCell = (label: string, value: string, toggle: () => void, active: boolean, extra = "") => (
+    <button type="button" onClick={toggle} aria-expanded={active} className={`group p-3 text-left transition hover:bg-sea-100/40 ${active ? "bg-sea-100/60" : ""} ${extra}`}>
+      <span className={`flex items-center justify-between ${cellLabel}`}>
+        {label} <CalendarDays className="size-3.5 text-sea-600" />
+      </span>
+      <span className="mt-0.5 block font-semibold underline decoration-sea-300 decoration-dashed underline-offset-4 group-hover:decoration-sea-600">{value}</span>
+    </button>
+  );
 
   return (
-    <div className="overflow-hidden rounded-[1.75rem] bg-paper shadow-xl shadow-sea-900/10">
-      <div className="bg-sea-900 p-6 text-white">
+    <div className="rounded-[1.75rem] bg-paper shadow-xl shadow-sea-900/10">
+      <div className="rounded-t-[1.75rem] bg-sea-900 p-6 text-white">
         <p className="flex items-baseline gap-2">
           {originalPrice && <span className="text-white/60 line-through">{usd(originalPrice)}</span>}
           <span className="font-display text-4xl font-semibold">{usd(price)}</span>
@@ -454,10 +477,38 @@ export function BookingCard({
         <p className="mt-1 text-xs text-white/60">{note}</p>
       </div>
       <div className="p-5">
-        <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-line text-sm">
-          {fields.map((f, i) => (
-            <div key={f.label} className={`p-3 ${i < 2 ? "border-b border-line" : "col-span-2"} ${i === 0 ? "border-r border-line" : ""}`}>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-muted">{f.label}</p>
+        <div className="grid grid-cols-2 rounded-2xl border border-line text-sm">
+          {dateMode === "range" ? (
+            <DatePicker
+              mode="range"
+              months={1}
+              align="right"
+              title="Check-in – check-out"
+              value={{ start: trip.checkIn, end: trip.checkOut }}
+              onChange={(v) => setTrip({ checkIn: v.start, checkOut: v.end! })}
+              className="col-span-2 grid grid-cols-2 border-b border-line"
+              trigger={(toggle, isOpen) => (
+                <>
+                  {dateCell("Check-in", fmtDate(trip.checkIn), toggle, isOpen, "rounded-tl-2xl border-r border-line")}
+                  {dateCell("Check-out", fmtDate(trip.checkOut), toggle, isOpen, "rounded-tr-2xl")}
+                </>
+              )}
+            />
+          ) : (
+            <DatePicker
+              mode="single"
+              months={1}
+              align="right"
+              title="Choose your date"
+              value={{ start: trip.day, end: null }}
+              onChange={(v) => setTrip({ day: v.start })}
+              className="grid border-b border-r border-line"
+              trigger={(toggle, isOpen) => dateCell("Date", fmtDate(trip.day), toggle, isOpen, "rounded-tl-2xl")}
+            />
+          )}
+          {extras.map((f, i) => (
+            <div key={f.label} className={`p-3 ${dateMode === "single" && i === 0 ? "border-b border-line" : "col-span-2"} ${i < extras.length - 1 && !(dateMode === "single" && i === 0) ? "border-b border-line" : ""}`}>
+              <p className={cellLabel}>{f.label}</p>
               <p className="mt-0.5 font-semibold">{f.value}</p>
             </div>
           ))}
@@ -478,8 +529,8 @@ export function BookingCard({
         </div>
 
         <div className="mt-4 flex items-center justify-between border-t border-dashed border-line pt-4 text-sm">
-          <span className="text-muted">{qtyLabel}</span>
-          <span className="font-display text-2xl font-semibold">{usd(chosen.price * qty)}</span>
+          <span className="text-muted">{countLabel}</span>
+          <span className="font-display text-2xl font-semibold">{usd(chosen.price * count)}</span>
         </div>
         <Link href={`${checkoutBase}&option=${encodeURIComponent(`${defaultItem} · ${chosen.label}`)}`} className="mt-4 flex items-center justify-center gap-2 rounded-full bg-sun-500 py-3.5 font-semibold text-white shadow-lg shadow-sun-600/25 hover:bg-sun-600">
           Reserve now <ArrowRight className="size-4" />

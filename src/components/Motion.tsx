@@ -63,6 +63,37 @@ export function SmoothScroll() {
 }
 
 /**
+ * SplitText rewrites an element's HTML. Doing that to a heading React rendered
+ * breaks React's next update of it ("removeChild: not a child of this node").
+ * So we split a throwaway copy shown in its place, and put the original back
+ * when the reveal ends, when anything changes the original, or on cleanup.
+ */
+function revealCopy(el: HTMLElement, type: "lines" | "lines,words", animate: (split: SplitText, copy: HTMLElement, done: () => void) => void) {
+  const copy = el.cloneNode(true) as HTMLElement;
+  copy.removeAttribute("id");
+  copy.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
+  el.after(copy);
+  el.style.display = "none";
+
+  const split = SplitText.create(copy, { type, mask: "lines" });
+  gsap.set(split.masks, { paddingBottom: "0.16em", marginBottom: "-0.16em" });
+
+  let finished = false;
+  const observer = new MutationObserver(() => done());
+  function done() {
+    if (finished) return;
+    finished = true;
+    observer.disconnect();
+    split.revert();
+    copy.remove();
+    el.style.removeProperty("display");
+  }
+  observer.observe(el, { childList: true, characterData: true, subtree: true });
+  animate(split, copy, done);
+  return done;
+}
+
+/**
  * Render <PageMotion /> as the last child of a page. It hydrates together with the page,
  * so SplitText and friends only touch DOM React has already claimed.
  */
@@ -75,18 +106,23 @@ export function PageMotion() {
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const q = <T extends Element = HTMLElement>(sel: string) => gsap.utils.toArray<T>(sel);
+        const pending: (() => void)[] = [];
+        // Line breaks are measured once; if the width changes, show the real heading.
+        let width = window.innerWidth;
+        const onResize = () => {
+          if (window.innerWidth === width) return;
+          width = window.innerWidth;
+          pending.forEach((done) => done());
+        };
+        window.addEventListener("resize", onResize);
 
         /* Hero intro */
         q("[data-hero-title]").forEach((el) => {
-          SplitText.create(el, {
-            type: "lines,words",
-            mask: "lines",
-            autoSplit: true,
-            onSplit: (self) => {
-              gsap.set(self.masks, { paddingBottom: "0.16em", marginBottom: "-0.16em" });
-              return gsap.from(self.words, { yPercent: 120, rotate: 4, duration: 1.3, ease: EASE, stagger: 0.07, delay: 0.15 });
-            },
-          });
+          pending.push(
+            revealCopy(el, "lines,words", (split, _copy, done) => {
+              gsap.from(split.words, { yPercent: 120, rotate: 4, duration: 1.3, ease: EASE, stagger: 0.07, delay: 0.15, onComplete: done });
+            })
+          );
         });
         /* Arches rise from the center outward, then chips bob gently */
         const arches = q("[data-arch]");
@@ -120,21 +156,18 @@ export function PageMotion() {
 
         /* Section headings: masked line reveal */
         q("main h2:not([data-no-split])").forEach((el) => {
-          SplitText.create(el, {
-            type: "lines",
-            mask: "lines",
-            autoSplit: true,
-            onSplit: (self) => {
-              gsap.set(self.masks, { paddingBottom: "0.16em", marginBottom: "-0.16em" });
-              return gsap.from(self.lines, {
+          pending.push(
+            revealCopy(el, "lines", (split, copy, done) => {
+              gsap.from(split.lines, {
                 yPercent: 105,
                 duration: 1.2,
                 ease: EASE,
                 stagger: 0.1,
-                scrollTrigger: { trigger: el, start: "top 88%", once: true },
+                onComplete: done,
+                scrollTrigger: { trigger: copy, start: "top 88%", once: true },
               });
-            },
-          });
+            })
+          );
         });
 
         /* Fade-ups */
@@ -233,11 +266,18 @@ export function PageMotion() {
             duration: 1.6,
             ease: "power2.out",
             onUpdate: () => {
-              el.textContent = String(Math.round(obj.v));
+              // Update React's own text node rather than replacing it.
+              const node = el.firstChild;
+              if (node && node.nodeType === Node.TEXT_NODE) node.nodeValue = String(Math.round(obj.v));
             },
             scrollTrigger: { trigger: el, start: "top 90%", once: true },
           });
         });
+
+        return () => {
+          window.removeEventListener("resize", onResize);
+          pending.forEach((done) => done());
+        };
       });
 
       /* Pinned horizontal scroll — desktop only */

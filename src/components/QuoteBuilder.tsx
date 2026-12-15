@@ -380,7 +380,7 @@ export default function QuoteBuilder() {
                         <p className={`text-right text-xs ${o.tier.id === "Standard" ? "text-white/80" : "text-muted"}`}>{usd(o.perPerson)} per person</p>
                       </dl>
                       {req.budget && o.total > Number(req.budget) && (
-                        <p className={`mt-2 text-xs font-semibold ${o.tier.id === "Standard" ? "text-white" : "text-sun-600"}`}>Above your {usd(Number(req.budget))} budget</p>
+                        <p className={`mt-2 text-xs font-semibold ${o.tier.id === "Standard" ? "text-white" : "text-danger-600"}`}>Above your {usd(Number(req.budget))} budget</p>
                       )}
                       <button
                         type="button"

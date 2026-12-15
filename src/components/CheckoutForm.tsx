@@ -193,7 +193,7 @@ export default function CheckoutForm() {
                 </div>
               )}
             />
-            {item.cancel ? <p className="mt-2 text-sm font-semibold text-emerald-700">✓ Free cancellation available</p> : <p className="mt-2 text-sm font-semibold text-sun-600">Non-refundable · see policy before paying</p>}
+            {item.cancel ? <p className="mt-2 text-sm font-semibold text-emerald-700">✓ Free cancellation available</p> : <p className="mt-2 text-sm font-semibold text-danger-600">Non-refundable · see policy before paying</p>}
 
             <dl className="mt-5 space-y-2 border-t border-line pt-5 text-sm">
               <div className="flex justify-between"><dt>{item.qtyLabel}</dt><dd>{usd(item.base)}</dd></div>

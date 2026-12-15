@@ -40,7 +40,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-white/15">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-xs text-brand-200 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p>© 2026 BooyahGo, Inc. All rights reserved.</p>
+          <p>© 2026 BooyahGo, LLC. All rights reserved.</p>
           <div className="flex flex-wrap gap-5">
             <Link href="#">Terms of Use</Link>
             <Link href="#">Privacy Policy</Link>

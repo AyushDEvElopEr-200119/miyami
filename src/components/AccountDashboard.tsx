@@ -348,12 +348,12 @@ function TripAction({ icon: Icon, children, onClick }: { icon: React.ElementType
 function CancelRequest({ policy }: { policy: string }) {
   const [state, setState] = useState<"" | "confirm" | "sent">("");
   if (state === "sent")
-    return <span className="flex items-center gap-1.5 rounded-full bg-sun-100 px-4 py-2.5 text-sm font-semibold text-sun-600">Cancellation requested · we&apos;ll email you</span>;
+    return <span className="flex items-center gap-1.5 rounded-full bg-danger-100 px-4 py-2.5 text-sm font-semibold text-danger-600">Cancellation requested · we&apos;ll email you</span>;
   if (state === "confirm")
     return (
-      <span className="flex w-full flex-wrap items-center gap-2 rounded-2xl bg-sun-100 p-3 text-sm">
+      <span className="flex w-full flex-wrap items-center gap-2 rounded-2xl bg-danger-100 p-3 text-sm">
         <span className="flex-1">{policy}</span>
-        <button type="button" onClick={() => setState("sent")} className="rounded-full bg-sun-500 px-4 py-2 font-semibold text-white">
+        <button type="button" onClick={() => setState("sent")} className="rounded-full bg-danger-500 px-4 py-2 font-semibold text-white">
           Request cancellation
         </button>
         <button type="button" onClick={() => setState("")} className="rounded-full px-3 py-2 font-semibold">
@@ -623,7 +623,7 @@ function Payment() {
                 <p className="font-semibold">UPI · jordan@okbank</p>
                 <p className="text-sm text-muted">Verified</p>
               </div>
-              <button type="button" className="text-sm font-semibold text-sun-600 hover:underline">
+              <button type="button" className="text-sm font-semibold text-danger-600 hover:underline">
                 Remove
               </button>
             </div>
@@ -713,7 +713,7 @@ function Payment() {
             <Link href="/signin" className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:bg-black">
               Sign out everywhere
             </Link>
-            <button type="button" className="rounded-full px-5 py-2.5 text-sm font-semibold text-sun-600 hover:bg-sun-100">
+            <button type="button" className="rounded-full px-5 py-2.5 text-sm font-semibold text-danger-600 hover:bg-danger-100">
               Delete account
             </button>
           </div>

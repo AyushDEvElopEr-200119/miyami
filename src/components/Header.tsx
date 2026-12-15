@@ -4,15 +4,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BedDouble, ChevronRight, FileText, Heart, LifeBuoy, Menu, Phone, Sparkles, Tag, Ticket, User, X } from "lucide-react";
+import { BedDouble, Car, ChevronRight, Heart, LifeBuoy, Menu, Palmtree, Phone, Ship, Sparkles, Ticket, User, X } from "lucide-react";
 import { CurrencySwitcher } from "@/components/Currency";
 
 const nav = [
   { href: "/hotels", label: "Hotels", icon: BedDouble },
-  { href: "/activities", label: "Experiences", icon: Ticket },
-  { href: "/itinerary", label: "AI Planner", icon: Sparkles },
-  { href: "/quote", label: "Get a Quote", icon: FileText },
-  { href: "/#deals", label: "Deals", icon: Tag, badge: "-15%" },
+  { href: "/resorts", label: "Resorts", icon: Palmtree },
+  { href: "/activities", label: "Attractions", icon: Ticket },
+  { href: "/car-rentals", label: "Car Rentals", icon: Car },
+  { href: "/cruises", label: "Cruises", icon: Ship },
 ];
 
 /** The BooyahGo logo (public/brand/booyahgo-logo.png). Use this everywhere the brand appears. */
@@ -86,8 +86,8 @@ export default function Header() {
           </Link>
 
           <nav className="mx-auto hidden items-center gap-1 lg:flex">
-            {nav.map(({ href, label, icon: Icon, badge }) => {
-              const active = !href.startsWith("/#") && pathname.startsWith(href);
+            {nav.map(({ href, label, icon: Icon }) => {
+              const active = pathname.startsWith(href);
               return (
                 <Link
                   key={href}
@@ -99,7 +99,6 @@ export default function Header() {
                 >
                   <Icon className={`size-[18px] transition ${active ? "text-brand-700" : "text-brand-500 group-hover:text-brand-700"}`} />
                   {label}
-                  {badge && <span className="rounded-full bg-sun-500 px-1.5 py-0.5 text-[10px] font-bold leading-none text-white">{badge}</span>}
                 </Link>
               );
             })}
@@ -141,9 +140,9 @@ export default function Header() {
         <div className="h-[3px] bg-gradient-to-r from-brand-800 via-sun-500 to-sun-400" />
 
         {open && (
-          <div className="absolute inset-x-0 top-full border-t border-brand-100 bg-white px-4 pb-5 pt-3 shadow-xl shadow-brand-900/15 lg:hidden">
+          <div className="animate-menu absolute inset-x-0 top-full border-t border-brand-100 bg-white px-4 pb-5 pt-3 shadow-xl shadow-brand-900/15 lg:hidden">
             <div className="mx-auto max-w-7xl">
-              {nav.map(({ href, label, icon: Icon, badge }) => (
+              {nav.map(({ href, label, icon: Icon }) => (
                 <Link
                   key={href}
                   href={href}
@@ -154,7 +153,6 @@ export default function Header() {
                     <Icon className="size-5" />
                   </span>
                   {label}
-                  {badge && <span className="rounded-full bg-sun-500 px-2 py-0.5 font-sans text-xs font-bold text-white">{badge}</span>}
                 </Link>
               ))}
               <div className="mt-3 flex justify-center">

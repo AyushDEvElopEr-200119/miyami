@@ -10,7 +10,7 @@ export default function HotelsPage() {
     <>
       <section className="bg-ocean relative pb-20 pt-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <h1 className="mb-5 text-3xl font-extrabold text-white">Find your perfect stay</h1>
+          <h1 data-hero-title className="mb-5 text-3xl font-extrabold text-white">Find your perfect stay</h1>
           <SearchBox initialTab="hotels" compact />
         </div>
         <svg className="pointer-events-none absolute -bottom-px left-0 h-10 w-full text-canvas" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden>

@@ -107,26 +107,29 @@ export default function Home() {
       </section>
 
       {/* ================= STAYS CAROUSEL ================= */}
-      <section data-hscroll className="overflow-hidden pt-32 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pt-0">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-6 px-4 sm:px-6">
-          <div>
-            <Kicker>Hotels</Kicker>
-            <h2 className="mt-4 text-5xl sm:text-6xl">
-              Hotels we&apos;d <em className="font-normal text-brand-600">book ourselves.</em>
-            </h2>
-          </div>
-          <Link href="/hotels" className="flex items-center gap-2 rounded-full border border-ink px-6 py-3 font-semibold hover:bg-ink hover:text-white">
-            All hotels <ArrowRight className="size-4" />
-          </Link>
-        </div>
-        <div data-hscroll-track className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-4 sm:px-6 lg:w-max lg:snap-none lg:overflow-visible xl:px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))]">
-          {hotels.map((h) => (
-            <div key={h.slug} className="w-[300px] shrink-0 snap-start sm:w-[340px]">
-              <HotelCard hotel={h} />
+      {/* Plain wrapper: GSAP re-parents the pinned section, so React must own the element around it or navigating away crashes (removeChild). */}
+      <div>
+        <section data-hscroll className="overflow-hidden pt-32 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pt-0">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-6 px-4 sm:px-6">
+            <div>
+              <Kicker>Hotels</Kicker>
+              <h2 className="mt-4 text-5xl sm:text-6xl">
+                Hotels we&apos;d <em className="font-normal text-brand-600">book ourselves.</em>
+              </h2>
             </div>
-          ))}
-        </div>
-      </section>
+            <Link href="/hotels" className="flex items-center gap-2 rounded-full border border-ink px-6 py-3 font-semibold hover:bg-ink hover:text-white">
+              All hotels <ArrowRight className="size-4" />
+            </Link>
+          </div>
+          <div data-hscroll-track className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-4 sm:px-6 lg:w-max lg:snap-none lg:overflow-visible xl:px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))]">
+            {hotels.map((h) => (
+              <div key={h.slug} className="w-[300px] shrink-0 snap-start sm:w-[340px]">
+                <HotelCard hotel={h} />
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
 
       {/* ================= NEIGHBORHOODS ================= */}
       <section className="mx-auto max-w-7xl px-4 pt-32 sm:px-6">

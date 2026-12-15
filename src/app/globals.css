@@ -46,6 +46,16 @@
 }
 
 @layer base {
+  /* Soft hover and press feedback. Colours and `scale` only, so it never fights GSAP's transforms. */
+  a,
+  button {
+    transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, scale 0.25s ease;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :is(a, button).rounded-full:active {
+      scale: 0.96;
+    }
+  }
   body {
     background: var(--color-canvas);
     color: var(--color-ink);
@@ -130,4 +140,15 @@
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
+}
+
+/* Mobile menu eases down when opened */
+@keyframes menuIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .animate-menu {
+    animation: menuIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }

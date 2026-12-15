@@ -20,12 +20,12 @@
  *   data-bars            bars (.origin-bottom) grow from the baseline
  *   data-count="6"       number counts up from 0
  *   data-marquee="reverse"  ticker running the other way
- *   data-hscroll / data-hscroll-track   pinned horizontal scroll on desktop
+ *   data-hscroll / data-hscroll-track   pinned horizontal scroll on desktop (must sit alone in a plain wrapper <div>)
  *
  * Everything is skipped for users with prefers-reduced-motion.
  */
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -43,21 +43,40 @@ const EASE = "expo.out";
  * Only touches layout-owned DOM, so it can never race page hydration.
  */
 export function SmoothScroll() {
+  const pathname = usePathname();
+  const lenisRef = useRef<Lenis | null>(null);
+  const lastPath = useRef(pathname);
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 1, anchors: { offset: -96 } });
+    lenisRef.current = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-
     return () => {
       gsap.ticker.remove(tick);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
+
+  // On navigation: drop leftover scroll inertia and fade the new page in.
+  // Opacity only, because a transform on <main> would break sticky and pinned sections.
+  // Web Animations API rather than GSAP: its clock starts at the first painted frame, so a slow render cannot skip the fade.
+  useLayoutEffect(() => {
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
+    const lenis = lenisRef.current;
+    if (!lenis) return; // reduced motion
+    lenis.stop();
+    lenis.start();
+    const fade = document.querySelector("main")?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: "ease-out" });
+    return () => fade?.cancel();
+  }, [pathname]);
 
   return null;
 }
@@ -141,7 +160,8 @@ export function PageMotion() {
           gsap.to(el, { y: -10, duration: 2.6 + i * 0.4, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 2 });
         });
 
-        gsap.from("[data-hero-fade]", { y: 40, autoAlpha: 0, duration: 1.2, ease: "power3.out", stagger: 0.12, delay: 0.55 });
+        const fades = q("[data-hero-fade]");
+        if (fades.length) gsap.from(fades, { y: 40, autoAlpha: 0, duration: 1.2, ease: "power3.out", stagger: 0.12, delay: 0.55 });
 
         q("[data-hero]").forEach((hero) => {
           const content = hero.querySelector("[data-hero-content]");
@@ -177,6 +197,7 @@ export function PageMotion() {
             autoAlpha: 1,
             duration: 1.2,
             ease: "power3.out",
+            clearProps: "transform",
             scrollTrigger: { trigger: el, start: "top 90%", once: true },
           });
         });

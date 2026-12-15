@@ -8,7 +8,7 @@ import ActivitiesBrowser from "@/components/ActivitiesBrowser";
 import { PageMotion } from "@/components/Motion";
 import { activities, img, usd } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Things to Do" };
+export const metadata: Metadata = { title: "Attractions" };
 
 export default function ActivitiesPage() {
   const from = Math.min(...activities.map((a) => a.price));
@@ -23,10 +23,10 @@ export default function ActivitiesPage() {
               Home
             </Link>
             <ChevronRight className="size-3.5" />
-            <span className="text-white">Things to do</span>
+            <span className="text-white">Attractions</span>
           </nav>
           <h1 data-hero-title className="mt-3 text-5xl font-semibold sm:text-6xl">
-            Things to <em className="font-normal text-flamingo">do.</em>
+            Top <em className="font-normal text-flamingo">attractions.</em>
           </h1>
           <div data-hero-fade className="mt-6 flex flex-wrap gap-2.5 text-sm font-semibold">
             {[

@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Map, SlidersHorizontal } from "lucide-react";
 import { HotelCard } from "./Cards";
-import { hotels, usd } from "@/lib/data";
+import { hotels, isResort, usd } from "@/lib/data";
 
 const AMENITIES = ["Free Wi-Fi", "Pool", "Free breakfast", "Pet friendly", "Spa", "Fitness center"];
 
@@ -16,7 +16,7 @@ function Check({ label, checked, onChange }: { label: string; checked: boolean; 
   );
 }
 
-export default function HotelsBrowser() {
+export default function HotelsBrowser({ resortsOnly = false }: { resortsOnly?: boolean }) {
   const [maxPrice, setMaxPrice] = useState(500);
   const [stars, setStars] = useState<number[]>([]);
   const [freeCancel, setFreeCancel] = useState(false);
@@ -29,6 +29,7 @@ export default function HotelsBrowser() {
   const results = useMemo(() => {
     const r = hotels.filter(
       (h) =>
+        (!resortsOnly || isResort(h)) &&
         h.price <= maxPrice &&
         (stars.length === 0 || stars.includes(h.stars)) &&
         (!freeCancel || h.freeCancellation) &&
@@ -38,14 +39,14 @@ export default function HotelsBrowser() {
     if (sort === "price-desc") r.sort((a, b) => b.price - a.price);
     if (sort === "rating") r.sort((a, b) => b.rating - a.rating);
     return r;
-  }, [maxPrice, stars, freeCancel, amen, sort]);
+  }, [resortsOnly, maxPrice, stars, freeCancel, amen, sort]);
 
   const filters = (
     <div className="space-y-6">
       <div className="relative overflow-hidden rounded-2xl border border-line bg-sea-100 p-4">
         <Map className="size-8 text-sea-600" />
         <p className="mt-2 font-bold">View on map</p>
-        <p className="text-xs text-muted">See hotels by neighborhood</p>
+        <p className="text-xs text-muted">See {resortsOnly ? "resorts" : "hotels"} by neighborhood</p>
       </div>
       <div>
         <h3 className="font-bold">Popular filters</h3>
@@ -133,7 +134,7 @@ export default function HotelsBrowser() {
           ))}
           {results.length === 0 && (
             <div className="rounded-2xl border border-dashed border-line p-12 text-center">
-              <p className="font-bold">No hotels match those filters.</p>
+              <p className="font-bold">No {resortsOnly ? "resorts" : "hotels"} match those filters.</p>
               <p className="text-sm text-muted">Try raising your price limit or clearing a filter.</p>
             </div>
           )}

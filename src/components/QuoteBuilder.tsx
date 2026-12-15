@@ -11,6 +11,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Check, CheckCircle2, Clock, Download, FileText, Loader2, Mail, MessageSquare, Sparkles, Wand2 } from "lucide-react";
 import { DatePicker, addDays, fmtDate, nightsBetween, plural, todayISO, type ISO } from "@/components/DatePicker";
+import { PageMotion } from "@/components/Motion";
 import { INTERESTS, activities, hotels, usd, type Interest } from "@/lib/data";
 
 const CITIES = Array.from(new Set(hotels.map((h) => h.city)));
@@ -24,6 +25,13 @@ const TIERS: { id: Tier; blurb: string; acts: number; transfer: { label: string;
   { id: "Standard", blurb: "Upgraded room, a balanced activity mix, private transfers", acts: 1, transfer: { label: "Private airport transfers", perPerson: 35 }, hotelMult: 1.18, room: "Deluxe Double Room" },
   { id: "Premium", blurb: "Suite, every top experience, premium private transfers", acts: 2, transfer: { label: "Premium private transfers", perPerson: 60 }, hotelMult: 1.55, room: "Junior Suite" },
 ];
+
+/** Starter text for special requests, keyed by the ?from= page. */
+const FROM_NOTES: Record<string, string> = {
+  itinerary: "Based on my AI itinerary.",
+  "car-rentals": "I'd also like a rental car. Pick-up place, dates and car size: ",
+  cruises: "I'm interested in a cruise. Departure port, dates and length: ",
+};
 
 const LIFECYCLE = ["New", "Requirement collected", "Quotation generated", "Quotation shared"];
 
@@ -102,7 +110,7 @@ export default function QuoteBuilder() {
         city: dest && CITIES.includes(dest) ? dest : r.city,
         adults: Number(q.get("adults")) || r.adults,
         children: Number(q.get("children")) || r.children,
-        notes: q.get("from") === "itinerary" ? "Based on my AI itinerary." : r.notes,
+        notes: FROM_NOTES[q.get("from") ?? ""] ?? r.notes,
       })),
     );
   }, []);
@@ -122,10 +130,10 @@ export default function QuoteBuilder() {
         <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-muted">
           <FileText className="size-4 text-sun-500" /> Request a quote
         </p>
-        <h1 className="mt-4 text-5xl sm:text-6xl">
+        <h1 data-hero-title className="mt-4 text-5xl sm:text-6xl">
           Tell us the trip. <em className="font-normal text-brand-600">We&apos;ll price it.</em>
         </h1>
-        <p className="mt-4 text-lg text-muted">
+        <p data-hero-fade className="mt-4 text-lg text-muted">
           Share your requirements and get Economy, Standard and Premium options built from live, verified hotel and experience rates. A travel expert reviews every quote before it reaches you.
         </p>
       </div>
@@ -139,8 +147,8 @@ export default function QuoteBuilder() {
       >
         <div className="space-y-6">
           {/* AI requirement extraction */}
-          <section className="rounded-[2rem] bg-paper p-6 sm:p-8">
-            <h2 className="flex items-center gap-2 text-xl font-extrabold">
+          <section data-reveal className="rounded-[2rem] bg-paper p-6 sm:p-8">
+            <h2 data-no-split className="flex items-center gap-2 text-xl font-extrabold">
               <Wand2 className="size-5 text-brand-600" /> Describe your trip
             </h2>
             <p className="mt-1 text-sm text-muted">Write it the way you&apos;d tell a friend. Our AI fills in the form below for you to check.</p>
@@ -171,8 +179,8 @@ export default function QuoteBuilder() {
             </div>
           </section>
 
-          <section className="rounded-[2rem] border border-line p-6 sm:p-8">
-            <h2 className="text-xl font-extrabold">Trip requirements</h2>
+          <section data-reveal className="rounded-[2rem] border border-line p-6 sm:p-8">
+            <h2 data-no-split className="text-xl font-extrabold">Trip requirements</h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <label className="block">
                 <span className="mb-1.5 block text-sm font-semibold">Destination</span>
@@ -235,8 +243,8 @@ export default function QuoteBuilder() {
             </div>
           </section>
 
-          <section className="rounded-[2rem] border border-line p-6 sm:p-8">
-            <h2 className="text-xl font-extrabold">Your contact details</h2>
+          <section data-reveal className="rounded-[2rem] border border-line p-6 sm:p-8">
+            <h2 data-no-split className="text-xl font-extrabold">Your contact details</h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-3">
               <input required className={input} placeholder="Full name" autoComplete="name" aria-label="Full name" />
               <input required type="email" className={input} placeholder="you@example.com" autoComplete="email" aria-label="Email" />
@@ -400,6 +408,7 @@ export default function QuoteBuilder() {
           )}
         </section>
       )}
+      <PageMotion />
     </div>
   );
 }

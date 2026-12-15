@@ -123,6 +123,10 @@ export function useTrip() {
   return [trip, setTrip, nightsBetween(trip.checkIn, trip.checkOut)] as const;
 }
 
+/** Today in the visitor's time zone; "" on the server and during hydration, which can't know it. */
+const noSubscription = () => () => {};
+export const useToday = () => useSyncExternalStore(noSubscription, todayISO, () => "");
+
 /* ================= Calendar ================= */
 
 type Mode = "range" | "single";
@@ -317,6 +321,7 @@ export function DatePicker({
   months = 2,
   align = "left",
   title,
+  words = { start: "check-in", end: "check-out", unit: "night" },
   className = "",
 }: {
   mode: Mode;
@@ -327,6 +332,8 @@ export function DatePicker({
   months?: 1 | 2;
   align?: "left" | "right" | "center";
   title?: string;
+  /** What the two dates and the time between them are called. */
+  words?: { start: string; end: string; unit: string };
   className?: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -385,10 +392,10 @@ export function DatePicker({
         ? fmtDate(draft.start)
         : "Pick a date"
       : !draft.start
-        ? "Pick your check-in date"
+        ? `Pick your ${words.start} date`
         : !draft.end
-          ? `${fmtDate(draft.start)} → pick check-out`
-          : `${fmtShort(draft.start)} – ${fmtShort(draft.end)} · ${plural(nights, "night")}`;
+          ? `${fmtDate(draft.start)} → pick ${words.end}`
+          : `${fmtShort(draft.start)} – ${fmtShort(draft.end)} · ${plural(nights, words.unit)}`;
 
   // Desktop placement: below the trigger, or above it when there isn't room.
   const place: Record<string, string> = {};

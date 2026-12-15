@@ -29,8 +29,6 @@ const TIERS: { id: Tier; blurb: string; acts: number; transfer: { label: string;
 /** Starter text for special requests, keyed by the ?from= page. */
 const FROM_NOTES: Record<string, string> = {
   itinerary: "Based on my AI itinerary.",
-  "car-rentals": "I'd also like a rental car. Pick-up place, dates and car size: ",
-  cruises: "I'm interested in a cruise. Departure port, dates and length: ",
 };
 
 const LIFECYCLE = ["New", "Requirement collected", "Quotation generated", "Quotation shared"];

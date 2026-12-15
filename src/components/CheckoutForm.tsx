@@ -5,10 +5,11 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { BadgeCheck, Building2, CalendarDays, CheckCircle2, CreditCard, Download, FileText, Loader2, Lock, MoreHorizontal, RefreshCw, ShieldCheck, Smartphone } from "lucide-react";
-import { DatePicker, fmtDate, plural, useTrip } from "@/components/DatePicker";
+import { DatePicker, addDays, fmtDate, plural, useToday, useTrip } from "@/components/DatePicker";
 import { PageMotion } from "@/components/Motion";
+import { departures } from "@/components/CruisesBrowser";
 import { getActivity, getHotel, hotels, usd } from "@/lib/data";
-
+import { CAR_EXTRAS, carPrice, cars, cruisePrice, cruises, getCar, getCruise } from "@/lib/rentals";
 
 const input =
   "w-full rounded-xl border border-line bg-white px-4 py-3 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-200";
@@ -22,9 +23,21 @@ function Field({ label, children, className = "" }: { label: string; children: R
   );
 }
 
+type Kind = "hotel" | "activity" | "car" | "cruise";
+
+/** Wording that depends on what is being booked. */
+const WORDS: Record<Kind, { supplier: string; ref: string; document: string; instant: string; people: string }> = {
+  hotel: { supplier: "hotel", ref: "HTL-55190", document: "Hotel voucher", instant: "hotel voucher", people: "Who's traveling?" },
+  activity: { supplier: "provider", ref: "PRV-7731", document: "E-ticket & QR code", instant: "e-ticket with QR code", people: "Who's traveling?" },
+  car: { supplier: "rental company", ref: "CAR-20418", document: "Rental voucher", instant: "rental voucher", people: "Who's driving?" },
+  cruise: { supplier: "cruise line", ref: "CRU-61907", document: "Cruise e-ticket", instant: "cruise e-ticket", people: "Who's the lead traveler?" },
+};
+
 export default function CheckoutForm() {
   const sp = useSearchParams();
-  const type = sp.get("type") === "activity" ? "activity" : "hotel";
+  const asked = sp.get("type");
+  const type: Kind = asked === "activity" || asked === "car" || asked === "cruise" ? asked : "hotel";
+  const w = WORDS[type];
   const slug = sp.get("slug") ?? "";
   const option = sp.get("option") ?? (type === "hotel" ? "Standard King Room" : "10:30 AM");
   const [pay, setPay] = useState<"card" | "upi" | "netbanking" | "other">("card");
@@ -32,6 +45,7 @@ export default function CheckoutForm() {
   // Initiated → verifying with the gateway → confirming with the supplier → done
   const [step, setStep] = useState<"" | "gateway" | "verify" | "supplier">("");
   const [trip, setTrip, nights] = useTrip();
+  const today = useToday();
 
   const hotel = type === "hotel" ? getHotel(slug) ?? hotels[0] : undefined;
   const activity = type === "activity" ? getActivity(slug) : undefined;
@@ -43,24 +57,60 @@ export default function CheckoutForm() {
     ? Math.round(Math.round(hotel.price * (option.includes("Suite") ? 1.55 : option.includes("Double") ? 1.18 : 1)) * (option.includes("Flexible") ? 1.08 : 1)) + (option.includes("Breakfast") ? 28 : 0)
     : 0;
 
-  const item = activity
+  // Cars: the extras picked on the listing page travel in the link as ids.
+  const car = type === "car" ? getCar(slug) ?? cars[0] : undefined;
+  const extras = (sp.get("extras") ?? "").split(",").filter((id) => CAR_EXTRAS.some((e) => e.id === id));
+  const carTotal = car && carPrice(car, nights, extras);
+
+  // Cruises: only real departures count, so an old or edited link falls back to the next one.
+  const cruise = type === "cruise" ? getCruise(slug) ?? cruises[0] : undefined;
+  const guests = Math.min(4, Math.max(1, Math.round(Number(sp.get("guests"))) || 2));
+  const fare = cruise && cruisePrice(cruise, sp.get("cabin") ?? "", guests);
+  const sailings = cruise && today ? departures(cruise, today) : [];
+  const sail = sailings.find((d) => d === sp.get("sail")) ?? sailings[0];
+
+  const item = car && carTotal
+    ? {
+        title: `${car.name} or similar`,
+        image: car.image,
+        where: car.group,
+        line1: [sp.get("option") ?? "Miami Airport (MIA) · 10:00 AM", plural(nights, "day"), ...CAR_EXTRAS.filter((e) => extras.includes(e.id)).map((e) => e.label)].join(" · "),
+        base: carTotal.base,
+        fees: carTotal.fees,
+        qtyLabel: `${plural(nights, "day")} × ${usd(carTotal.perDay)}`,
+        cancel: car.freeCancellation,
+      }
+    : cruise && fare
+    ? {
+        title: cruise.name,
+        image: cruise.image,
+        where: `${cruise.ship} · from ${cruise.port}`,
+        line1: `${fare.cabin.label} cabin · ${plural(cruise.nights, "night")} · ${plural(guests, "traveler")}`,
+        base: fare.base,
+        fees: fare.fees,
+        qtyLabel: `${plural(fare.fares, "fare")} × ${usd(fare.perPerson)}`,
+        cancel: cruise.freeCancellation,
+      }
+    : activity
     ? { title: activity.title, image: activity.images[0], where: `${activity.city}, ${activity.state}`, line1: `${option} · 2 adults`, base: adultPrice * 2, fees: Math.round(adultPrice * 0.08) * 2, qtyLabel: `2 adults × ${usd(adultPrice)}`, cancel: activity.freeCancellation }
     : { title: hotel!.name, image: hotel!.images[0], where: `${hotel!.city}, ${hotel!.state}`, line1: `${option} · ${plural(nights, "night")} · 2 adults`, base: roomRate * nights, fees: hotel!.taxesAndFees * nights, qtyLabel: `${plural(nights, "night")} × ${usd(roomRate)}`, cancel: hotel!.freeCancellation };
 
   const total = item.base + item.fees;
+  const cruiseDates = cruise && (sail ? `${fmtDate(sail)} – ${fmtDate(addDays(sail, cruise.nights))}` : "Checking dates…");
+  const when = cruiseDates ?? (activity ? fmtDate(trip.day) : `${fmtDate(trip.checkIn)} – ${fmtDate(trip.checkOut)}`);
 
   if (done) {
     return (
       <div className="mx-auto max-w-xl rounded-3xl border border-line p-10 text-center">
         <CheckCircle2 className="mx-auto size-16 text-emerald-600" />
         <h1 className="mt-4 text-3xl font-extrabold">Booyah! You&apos;re booked.</h1>
-        <p className="mt-2 text-muted">Booking BG-48213 · supplier ref {activity ? "PRV-7731" : "HTL-55190"}. Payment verified and confirmed with the {activity ? "provider" : "hotel"}.</p>
+        <p className="mt-2 text-muted">Booking BG-48213 · supplier ref {w.ref}. Payment verified and confirmed with the {w.supplier}.</p>
         <p className="mt-6 font-bold">{item.title}</p>
         <p className="text-sm text-muted">{item.line1}</p>
-        <p className="mt-1 text-sm font-semibold">{activity ? fmtDate(trip.day) : `${fmtDate(trip.checkIn)} – ${fmtDate(trip.checkOut)}`}</p>
+        <p className="mt-1 text-sm font-semibold">{when}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button type="button" onClick={() => window.print()} className="flex items-center gap-2 rounded-xl border border-line px-4 py-2.5 text-sm font-bold">
-            <Download className="size-4" /> {activity ? "E-ticket & QR code" : "Hotel voucher"} (PDF)
+            <Download className="size-4" /> {w.document} (PDF)
           </button>
           <button type="button" onClick={() => window.print()} className="flex items-center gap-2 rounded-xl border border-line px-4 py-2.5 text-sm font-bold">
             <FileText className="size-4" /> Invoice & receipt
@@ -106,7 +156,7 @@ export default function CheckoutForm() {
         </div>
 
         <section data-reveal className="rounded-3xl border border-line p-6">
-          <h2 data-no-split className="text-xl font-extrabold">1. Who&apos;s traveling?</h2>
+          <h2 data-no-split className="text-xl font-extrabold">1. {w.people}</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <Field label="First name"><input required className={input} autoComplete="given-name" /></Field>
             <Field label="Last name"><input required className={input} autoComplete="family-name" /></Field>
@@ -156,7 +206,7 @@ export default function CheckoutForm() {
         <section data-reveal className="rounded-3xl border border-line p-6">
           <h2 data-no-split className="text-xl font-extrabold">3. Review & book</h2>
           <p className="mt-3 text-sm text-muted">
-            We&apos;ve rechecked the price and availability with the {activity ? "provider" : "hotel"} for your dates. By selecting &quot;Pay securely&quot; you agree to the BooyahGo Terms of Use, Privacy Policy and the supplier&apos;s cancellation policy.
+            We&apos;ve rechecked the price and availability with the {w.supplier} for your dates. By selecting &quot;Pay securely&quot; you agree to the BooyahGo Terms of Use, Privacy Policy and the supplier&apos;s cancellation policy.
           </p>
           <button type="submit" disabled={step !== ""} className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-sun-500 py-4 text-lg font-bold text-white hover:bg-sun-600 disabled:opacity-80 sm:w-auto sm:px-12">
             {step ? <Loader2 className="size-5 animate-spin" /> : <Lock className="size-5" />}
@@ -174,11 +224,21 @@ export default function CheckoutForm() {
             <p className="text-lg font-extrabold leading-snug">{item.title}</p>
             <p className="text-sm text-muted">{item.where}</p>
             <p className="mt-2 text-sm font-semibold">{item.line1}</p>
+            {cruise ? (
+              <div className="mt-3 flex items-center gap-3 rounded-2xl bg-canvas p-3 text-sm">
+                <CalendarDays className="size-5 shrink-0 text-brand-600" />
+                <span className="flex-1 font-semibold">{when}</span>
+                <Link href="/cruises" className="rounded-full border border-line bg-white px-3 py-1 text-xs font-bold text-brand-800 hover:border-brand-600">
+                  Change
+                </Link>
+              </div>
+            ) : (
             <DatePicker
               mode={activity ? "single" : "range"}
               months={1}
               align="right"
-              title={activity ? "Choose your date" : "Check-in – check-out"}
+              title={activity ? "Choose your date" : car ? "Pick-up – drop-off" : "Check-in – check-out"}
+              words={car ? { start: "pick-up", end: "drop-off", unit: "day" } : undefined}
               value={activity ? { start: trip.day, end: null } : { start: trip.checkIn, end: trip.checkOut }}
               onChange={(v) => (activity ? setTrip({ day: v.start }) : setTrip({ checkIn: v.start, checkOut: v.end! }))}
               className="mt-3"
@@ -186,7 +246,7 @@ export default function CheckoutForm() {
                 <div className="flex items-center gap-3 rounded-2xl bg-canvas p-3 text-sm">
                   <CalendarDays className="size-5 shrink-0 text-brand-600" />
                   <span className="flex-1 font-semibold">
-                    {activity ? fmtDate(trip.day) : `${fmtDate(trip.checkIn)} – ${fmtDate(trip.checkOut)}`}
+                    {when}
                   </span>
                   <button type="button" onClick={toggle} aria-expanded={isOpen} className="rounded-full border border-line bg-white px-3 py-1 text-xs font-bold text-brand-800 hover:border-brand-600">
                     Change
@@ -194,6 +254,7 @@ export default function CheckoutForm() {
                 </div>
               )}
             />
+            )}
             {item.cancel ? <p className="mt-2 text-sm font-semibold text-emerald-700">✓ Free cancellation available</p> : <p className="mt-2 text-sm font-semibold text-danger-600">Non-refundable · see policy before paying</p>}
 
             <dl className="mt-5 space-y-2 border-t border-line pt-5 text-sm">
@@ -203,10 +264,10 @@ export default function CheckoutForm() {
             </dl>
             <p className="mt-2 text-xs text-muted">Checkout is shown and charged in USD, the currency our payment partner settles in. Your bank may apply its own conversion.</p>
             <p className="mt-3 flex items-center gap-2 rounded-xl bg-emerald-50 p-3 text-xs font-semibold text-emerald-800">
-              <RefreshCw className="size-4 shrink-0" /> Price rechecked with the {activity ? "provider" : "hotel"} just now — no change.
+              <RefreshCw className="size-4 shrink-0" /> Price rechecked with the {w.supplier} just now — no change.
             </p>
             <p className="mt-5 flex items-center gap-2 rounded-xl bg-brand-50 p-3 text-xs font-semibold text-brand-800">
-              <BadgeCheck className="size-4 shrink-0" /> Instant {activity ? "e-ticket with QR code" : "hotel voucher"} and invoice once confirmed.
+              <BadgeCheck className="size-4 shrink-0" /> Instant {w.instant} and invoice once confirmed.
             </p>
           </div>
         </div>

@@ -218,7 +218,7 @@ export function NeighborhoodGuide() {
             </div>
           </dl>
           <Link href="/hotels" className="mt-auto inline-flex items-center gap-2 self-start rounded-full bg-sun-500 px-6 py-3 font-semibold text-white hover:bg-sun-600 max-lg:mt-8">
-            Stays in {h.name} <ArrowRight className="size-4" />
+            Hotels in {h.name} <ArrowRight className="size-4" />
           </Link>
         </div>
       </div>

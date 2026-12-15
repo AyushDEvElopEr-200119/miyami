@@ -4,12 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BedDouble, ChevronRight, Compass, Globe, Heart, LifeBuoy, Menu, Phone, Sparkles, Tag, Ticket, User, X } from "lucide-react";
+import { BedDouble, ChevronRight, FileText, Heart, LifeBuoy, Menu, Phone, Sparkles, Tag, Ticket, User, X } from "lucide-react";
+import { CurrencySwitcher } from "@/components/Currency";
 
 const nav = [
-  { href: "/hotels", label: "Stays", icon: BedDouble },
+  { href: "/hotels", label: "Hotels", icon: BedDouble },
   { href: "/activities", label: "Experiences", icon: Ticket },
-  { href: "/#regions", label: "Destinations", icon: Compass },
+  { href: "/itinerary", label: "AI Planner", icon: Sparkles },
+  { href: "/quote", label: "Get a Quote", icon: FileText },
   { href: "/#deals", label: "Deals", icon: Tag, badge: "-15%" },
 ];
 
@@ -35,7 +37,7 @@ function TopBar() {
         <p className="flex items-center gap-2">
           <Sparkles className="size-3.5 text-flamingo" />
           <span>
-            Members save up to <b className="text-white">15%</b> on stays
+            Members save up to <b className="text-white">15%</b> on hotels
           </span>
           <Link href="/signup" className="flex items-center font-semibold text-flamingo hover:text-white">
             Join free <ChevronRight className="size-3.5" />
@@ -45,12 +47,10 @@ function TopBar() {
           <a href="tel:18002669242" className="flex items-center gap-1.5 hover:text-white">
             <Phone className="size-3.5" /> 1-800-BOOYAHGO
           </a>
-          <Link href="#" className="flex items-center gap-1.5 hover:text-white">
-            <LifeBuoy className="size-3.5" /> Help
+          <Link href="#chat" className="flex items-center gap-1.5 hover:text-white">
+            <LifeBuoy className="size-3.5" /> Help & chat
           </Link>
-          <span className="flex items-center gap-1.5">
-            <Globe className="size-3.5" /> English · USD $
-          </span>
+          <CurrencySwitcher />
         </div>
       </div>
     </div>
@@ -71,10 +71,12 @@ export default function Header() {
 
   return (
     <>
+      <div className="print:hidden">
       <TopBar />
+      </div>
       <header
         data-header
-        className={`sticky top-0 z-50 bg-white/95 backdrop-blur-md transition-shadow duration-300 ${
+        className={`sticky top-0 z-50 bg-white/95 print:hidden backdrop-blur-md transition-shadow duration-300 ${
           scrolled ? "shadow-[0_10px_30px_-12px_rgba(43,29,92,0.35)]" : "shadow-[0_4px_16px_-10px_rgba(43,29,92,0.25)]"
         }`}
       >
@@ -91,7 +93,7 @@ export default function Header() {
                   key={href}
                   href={href}
                   aria-current={active ? "page" : undefined}
-                  className={`group relative flex items-center gap-2 rounded-full px-4 py-2.5 text-[15px] font-semibold transition ${
+                  className={`group relative flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-2.5 text-[14px] font-semibold transition xl:px-4 xl:text-[15px] ${
                     active ? "bg-brand-50 text-brand-800 ring-1 ring-brand-200" : "text-ink/80 hover:bg-brand-50 hover:text-brand-800"
                   }`}
                 >
@@ -155,6 +157,9 @@ export default function Header() {
                   {badge && <span className="rounded-full bg-sun-500 px-2 py-0.5 font-sans text-xs font-bold text-white">{badge}</span>}
                 </Link>
               ))}
+              <div className="mt-3 flex justify-center">
+                <CurrencySwitcher dark={false} />
+              </div>
               <div className="mt-3 grid grid-cols-2 gap-2">
                 <Link href="/account" onClick={() => setOpen(false)} className="rounded-full border border-brand-200 py-3 text-center font-semibold text-brand-800">
                   My account

@@ -13,7 +13,7 @@ export default function SignInPage() {
       accent="again."
       intro={
         <>
-          Sign in to see your trips, member prices and BooyahBucks. No account?{" "}
+          Sign in to see your trips, vouchers, quotes and saved itineraries. No account?{" "}
           <Link href="/signup" className="font-semibold text-sea-700 hover:underline">
             Join free
           </Link>
@@ -24,7 +24,7 @@ export default function SignInPage() {
         image: authImages.signin,
         alt: "Sunset over the ocean at Miami Beach",
         headline: "Your next sunset is already waiting.",
-        perks: ["Member prices up to 15% off stays", "All your bookings and mobile tickets in one place", "Free cancellation on most trips"],
+        perks: ["Member prices up to 15% off hotels", "Bookings, vouchers and QR e-tickets in one place", "Saved AI itineraries and quotes"],
       }}
     >
       <SignInForm />

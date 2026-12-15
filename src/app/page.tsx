@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Plus } from "lucide-react";
 import HeroPostcards from "@/components/HeroPostcards";
 import { HotelCard } from "@/components/Cards";
-import { AppDownload, ExperiencesBento, Kicker, PerfectDay, ReviewsWall, RewardsTiers, VibeTiles, WeatherChart } from "@/components/HomeSections";
+import { AppDownload, ExperiencesBento, Kicker, PerfectDay, ReviewsWall, PlanWithAI, VibeTiles, WeatherChart } from "@/components/HomeSections";
 import { FlashDeals, NeighborhoodGuide } from "@/components/MiamiInteractive";
 import { BudgetPlanner, RegionExplorer } from "@/components/HomeInteractive";
 import { getActivity, getHotel, hotels } from "@/lib/data";
@@ -12,11 +12,13 @@ import { PageMotion } from "@/components/Motion";
 const marqueeCities = ["South Beach", "Ocean Drive", "Key Biscayne", "Wynwood", "Little Havana", "Key West", "Fort Lauderdale", "Honolulu", "San Diego", "Malibu", "Myrtle Beach", "Outer Banks"];
 
 const faqs = [
-  { q: "Is the price I see the price I pay?", a: "Yes. Every hotel and experience price on BooyahGo shows the total including taxes and mandatory fees. No resort-fee surprises at check-in." },
-  { q: "Can I cancel or change my booking?", a: "Most bookings include free cancellation — look for the green check. You can cancel or change dates anytime in My Trips." },
-  { q: "Do I have to pay now?", a: "Many hotels offer Reserve now, pay later. You'll lock in the rate today and pay at the property or closer to your stay." },
-  { q: "How do mobile tickets work for experiences?", a: "After booking, your ticket appears in the app and in your email. Just show it on your phone at the meeting point." },
-  { q: "How do I reach support?", a: "Call 1-800-BOOYAHGO or chat with us 24/7. Our support team is based in the U.S." },
+  { q: "Is the price I see the price I pay?", a: "We recheck price, taxes and cancellation policy with the hotel or experience provider right before you pay. If anything changed, we show you the new total and you decide whether to continue." },
+  { q: "Can I cancel my booking?", a: "The cancellation policy is shown before you book. Where the hotel or provider allows it, you can request a cancellation from My Trips and any refund goes back to your original payment method under that policy." },
+  { q: "How can I pay?", a: "Pay securely online by card, UPI, net banking or the other methods our payment partner supports. Card details are handled by the payment gateway and never stored on BooyahGo. Your booking is confirmed with the hotel or provider as soon as payment is verified." },
+  { q: "Can you plan the whole trip for me?", a: "Yes. Our AI Trip Planner builds a day-by-day itinerary from real hotels and experiences you can book, and you can edit it, share it or turn it into a booking. For bigger trips, request a quote and our team sends Economy, Standard and Premium options." },
+  { q: "Which currencies can I use?", a: "Switch the display currency at the top of any page while you search. The amount you are charged in depends on the currencies our payment partner supports, and is shown clearly at checkout." },
+  { q: "How do e-tickets work for experiences?", a: "After booking you get an e-ticket with a QR code by email and in My Trips, and it is available offline in the BooyahGo app. Show it at the meeting point." },
+  { q: "How do I reach support?", a: "Tap the chat button on any page or in the app. Our AI assistant answers right away and hands you to a member of our support team whenever you need a person, with your conversation and booking details attached." },
 ];
 
 export default function Home() {
@@ -108,7 +110,7 @@ export default function Home() {
       <section data-hscroll className="overflow-hidden pt-32 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pt-0">
         <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-6 px-4 sm:px-6">
           <div>
-            <Kicker>Stays</Kicker>
+            <Kicker>Hotels</Kicker>
             <h2 className="mt-4 text-5xl sm:text-6xl">
               Hotels we&apos;d <em className="font-normal text-brand-600">book ourselves.</em>
             </h2>
@@ -149,12 +151,15 @@ export default function Home() {
           <h2 className="mt-4 text-5xl sm:text-6xl">
             A perfect day <em className="font-normal text-brand-600">in Miami.</em>
           </h2>
-          <p className="mx-auto mt-4 max-w-lg text-muted">Sunrise to neon — five experiences you can book in one checkout.</p>
+          <p className="mx-auto mt-4 max-w-lg text-muted">Sunrise to neon — five experiences you can book in one checkout, or let our AI planner build a day around you.</p>
         </div>
         <PerfectDay />
         <div className="mt-16 flex justify-center">
           <Link href="/activities" className="inline-flex items-center gap-2 rounded-full bg-sun-500 px-8 py-4 font-semibold text-white hover:bg-sun-600">
             Book the whole day <ArrowRight className="size-4" />
+          </Link>
+          <Link href="/itinerary" className="ml-3 inline-flex items-center gap-2 rounded-full border border-ink px-8 py-4 font-semibold hover:bg-ink hover:text-white">
+            Plan with AI
           </Link>
         </div>
       </section>
@@ -202,13 +207,13 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-4 pt-32 sm:px-6">
         <div className="mb-14 text-center">
           <div className="flex justify-center">
-            <Kicker>BooyahBucks rewards</Kicker>
+            <Kicker>Smart trip tools</Kicker>
           </div>
           <h2 className="mt-4 text-5xl sm:text-6xl">
-            Travel more. <em className="font-normal text-brand-600">Earn more.</em>
+            Plan less. <em className="font-normal text-brand-600">Travel more.</em>
           </h2>
         </div>
-        <RewardsTiers />
+        <PlanWithAI />
       </section>
 
       {/* ================= REGIONS ================= */}
@@ -243,7 +248,7 @@ export default function Home() {
           <Kicker>Good to know</Kicker>
           <h2 className="mt-4 text-5xl">Questions, answered.</h2>
           <p className="mt-4 text-muted">
-            Still curious? Call <b className="text-ink">1-800-BOOYAHGO</b>, 24/7.
+            Still curious? Open the chat in the corner — our assistant answers instantly and a real person is a tap away.
           </p>
         </div>
         <div data-stagger className="divide-y divide-line border-y border-line lg:col-span-2">
@@ -273,9 +278,9 @@ export default function Home() {
             <h2 className="text-6xl sm:text-8xl">
               Booyah. <em className="font-normal text-sea-100">Let&apos;s go.</em>
             </h2>
-            <p className="mx-auto mt-6 max-w-md text-lg text-white/80">Join free and get member prices, BooyahBucks on every trip, and $25 off your first booking.</p>
+            <p className="mx-auto mt-6 max-w-md text-lg text-white/80">Create a free account to save travellers, keep every booking, voucher and quote in one place, and get member prices.</p>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
-              <button className="rounded-full bg-white px-8 py-4 font-semibold text-ink hover:bg-sea-100">Create free account</button>
+              <Link href="/signup" className="rounded-full bg-white px-8 py-4 font-semibold text-ink hover:bg-sea-100">Create free account</Link>
               <Link href="/hotels" className="rounded-full border border-white/40 px-8 py-4 font-semibold hover:bg-white/10">
                 Browse hotels
               </Link>

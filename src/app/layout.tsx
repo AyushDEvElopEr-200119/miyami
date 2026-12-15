@@ -3,6 +3,8 @@ import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SmoothScroll } from "@/components/Motion";
+import SupportChat from "@/components/SupportChat";
+import { CurrencyDisplay } from "@/components/Currency";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -21,7 +23,7 @@ export const metadata: Metadata = {
     default: "BooyahGo — Hotels & Things to Do Across the USA",
     template: "%s | BooyahGo",
   },
-  description: "Book hotels and unforgettable experiences across America. Free cancellation on most bookings. Making every journey smooth.",
+  description: "Book hotels, tours and experiences in one place, plan trips with AI, pay securely and manage everything in My Trips. Making every journey smooth.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -32,6 +34,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1">{children}</main>
         <Footer />
         <SmoothScroll />
+        <SupportChat />
+        <CurrencyDisplay />
       </body>
     </html>
   );

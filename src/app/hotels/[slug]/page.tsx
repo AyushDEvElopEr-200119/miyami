@@ -65,9 +65,9 @@ export default async function HotelPage({ params }: PageProps<"/hotels/[slug]">)
 
   const perNight = (base: number) => base + hotel.taxesAndFees;
   const rates = (base: number): Rate[] => [
-    { label: "Room only", perks: [hotel.payLater ? "Pay at the property" : "Pay now", "Non-refundable"], price: perNight(base) },
+    { label: "Room only", perks: ["Pay online", "Non-refundable"], price: perNight(base) },
     { label: "Breakfast included", perks: ["Breakfast for 2", hotel.freeCancellation ? "Free cancellation" : "Non-refundable"], price: perNight(base) + BREAKFAST, badge: "Popular" },
-    ...(hotel.freeCancellation ? [{ label: "Flexible · free cancellation", perks: ["Cancel free up to 48 hrs before", "Pay later"], price: perNight(Math.round(base * 1.08)) }] : []),
+    ...(hotel.freeCancellation ? [{ label: "Flexible · free cancellation", perks: ["Cancel free up to 48 hrs before", "Refund to original payment method"], price: perNight(Math.round(base * 1.08)) }] : []),
   ];
 
   const rooms: OptionItem[] = [
@@ -122,7 +122,7 @@ export default async function HotelPage({ params }: PageProps<"/hotels/[slug]">)
         rating={hotel.rating.toFixed(1)}
         ratingText={ratingLabel(hotel.rating)}
         reviews={hotel.reviews}
-        back={{ href: "/hotels", label: "Back to stays" }}
+        back={{ href: "/hotels", label: "Back to hotels" }}
       />
       {/* The tabs stay pinned only while this block is on screen. */}
       <div>
@@ -236,13 +236,13 @@ export default async function HotelPage({ params }: PageProps<"/hotels/[slug]">)
               rates={rates(hotel.price)}
               checkoutBase={checkoutBase}
               defaultItem="Standard King Room"
-              perks={[hotel.freeCancellation ? "Free cancellation available" : "Best price guarantee", hotel.payLater ? "Reserve now, pay later" : "Instant confirmation", "You won't be charged yet"]}
+              perks={[hotel.freeCancellation ? "Free cancellation available" : "Cancellation policy shown before you pay", "Live price rechecked before payment", "Instant voucher once confirmed"]}
             />
           </aside>
         </div>
 
         <section className="mt-24">
-          <SectionHead kicker="More stays" title="You might also like" />
+          <SectionHead kicker="More hotels" title="You might also like" />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {hotels
               .filter((h) => h.slug !== hotel.slug)

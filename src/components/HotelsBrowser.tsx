@@ -20,7 +20,6 @@ export default function HotelsBrowser() {
   const [maxPrice, setMaxPrice] = useState(500);
   const [stars, setStars] = useState<number[]>([]);
   const [freeCancel, setFreeCancel] = useState(false);
-  const [payLater, setPayLater] = useState(false);
   const [amen, setAmen] = useState<string[]>([]);
   const [sort, setSort] = useState("recommended");
   const [showFilters, setShowFilters] = useState(false);
@@ -33,14 +32,13 @@ export default function HotelsBrowser() {
         h.price <= maxPrice &&
         (stars.length === 0 || stars.includes(h.stars)) &&
         (!freeCancel || h.freeCancellation) &&
-        (!payLater || h.payLater) &&
         amen.every((a) => h.amenities.some((x) => x.toLowerCase().includes(a.toLowerCase())))
     );
     if (sort === "price-asc") r.sort((a, b) => a.price - b.price);
     if (sort === "price-desc") r.sort((a, b) => b.price - a.price);
     if (sort === "rating") r.sort((a, b) => b.rating - a.rating);
     return r;
-  }, [maxPrice, stars, freeCancel, payLater, amen, sort]);
+  }, [maxPrice, stars, freeCancel, amen, sort]);
 
   const filters = (
     <div className="space-y-6">
@@ -52,7 +50,6 @@ export default function HotelsBrowser() {
       <div>
         <h3 className="font-bold">Popular filters</h3>
         <Check label="Free cancellation" checked={freeCancel} onChange={() => setFreeCancel(!freeCancel)} />
-        <Check label="Reserve now, pay later" checked={payLater} onChange={() => setPayLater(!payLater)} />
       </div>
       <div>
         <div className="flex justify-between">

@@ -1,39 +1,45 @@
 @import "tailwindcss";
 
-/* BooyahGo brand tokens — logo purples + a Miami Beach palette (sand, ocean, flamingo, sunset) */
+/* BooyahGo brand tokens — the logo's navy → blue → cyan. Accent names (sun, flamingo, sea) are historical; their values are all logo blues */
 @theme inline {
-  --color-brand-950: #1a1238;
-  --color-brand-900: #2b1d5c;
-  --color-brand-800: #3b2a78; /* logo dark purple */
-  --color-brand-700: #4b3a96;
-  --color-brand-600: #6553b0; /* logo light purple */
-  --color-brand-500: #7d6cc6;
-  --color-brand-400: #a091dc;
-  --color-brand-200: #d9d2f4;
-  --color-brand-100: #ece8fb;
-  --color-brand-50: #f6f4fe;
+  --color-brand-950: #001a47;
+  --color-brand-900: #002468;
+  --color-brand-800: #003594; /* logo navy */
+  --color-brand-700: #0046b8;
+  --color-brand-600: #0062d1; /* logo mid blue */
+  --color-brand-500: #1583e0;
+  --color-brand-400: #4fb3f3;
+  --color-brand-300: #8accf8;
+  --color-brand-200: #bfe0fb;
+  --color-brand-100: #dfeffd;
+  --color-brand-50: #f1f8ff;
 
-  /* Miami Beach accents */
-  --color-sun-600: #e8513f; /* sunset coral (CTAs) */
-  --color-sun-500: #ff6a55;
-  --color-sun-400: #ff9478;
-  --color-sun-100: #ffe3da;
-  --color-flamingo: #ff8fb1; /* Art Deco pink */
-  --color-flamingo-100: #ffe4ee;
-  --color-sea-900: #063a4a; /* deep Atlantic */
-  --color-sea-800: #0a5266;
-  --color-sea-700: #0b6f80;
-  --color-sea-600: #0e8f96; /* ocean teal */
-  --color-sea-500: #17b3b0;
-  --color-sea-300: #7fdcd4;
-  --color-sea-100: #d5f4f0; /* shallow water */
-  --color-mint: #bff0e2;
+  /* Accents */
+  --color-sun-600: #0058bd; /* CTA hover */
+  --color-sun-500: #0070e0;
+  --color-sun-400: #00bfff;
+  --color-sun-100: #d9efff;
+  --color-flamingo: #4dd2ff; /* light cyan, for accents on dark */
+  --color-flamingo-100: #dcf6ff;
+  --color-sea-900: #04265c; /* deep navy */
+  --color-sea-800: #06408a;
+  --color-sea-700: #0059b3;
+  --color-sea-600: #0073cc; /* ocean blue */
+  --color-sea-500: #00a3e8;
+  --color-sea-300: #7fdcff;
+  --color-sea-100: #d9f3ff; /* shallow water */
+  --color-mint: #bfeaff;
 
-  --color-ink: #0f2530; /* ocean-night navy */
-  --color-muted: #5f7179;
-  --color-line: #ecdcc4;
-  --color-canvas: #fbf3e4; /* warm sand */
-  --color-paper: #fffaf1;
+  /* Errors, cancellations and destructive actions only */
+  --color-danger-600: #c62828;
+  --color-danger-500: #d93636;
+  --color-danger-100: #fde7e7;
+
+  --color-ink: #0b1f3f; /* near-black navy */
+  --color-muted: #54678a;
+  --color-line: #d3e2f2;
+  --color-canvas: #f2f8fe; /* pale sky */
+  --color-paper: #fbfdff;
 
   --font-sans: var(--font-jakarta);
   --font-display: var(--font-fraunces);
@@ -91,9 +97,9 @@
   }
 }
 
-/* Miami sunset gradient (purple → flamingo → coral), echoing the logo */
+/* Logo gradient, navy to bright blue; every stop is dark enough for white text */
 .bg-sunset {
-  background-image: linear-gradient(120deg, var(--color-brand-800) 0%, #b04fa3 38%, var(--color-flamingo) 68%, var(--color-sun-500) 100%);
+  background-image: linear-gradient(120deg, var(--color-brand-800) 0%, #0058c4 50%, #0078d4 100%);
 }
 .text-sunset {
   background-image: linear-gradient(90deg, var(--color-flamingo), var(--color-sun-400));
@@ -101,7 +107,7 @@
   background-clip: text;
   color: transparent;
 }
-/* Logo purple, deep to light */
+/* Logo navy, deep to light */
 .bg-royal {
   background-image: linear-gradient(135deg, var(--color-brand-950) 0%, var(--color-brand-800) 55%, var(--color-brand-600) 100%);
 }
@@ -113,9 +119,9 @@
   background-image: repeating-linear-gradient(90deg, transparent 0 14px, rgb(255 255 255 / 0.35) 14px 16px);
 }
 
-/* Retro Miami sunset: gradient sun sliced by horizontal bands toward the bottom */
+/* Retro sun in logo blues: gradient disc sliced by horizontal bands toward the bottom */
 .retro-sun {
-  background-image: linear-gradient(180deg, var(--color-sun-400) 0%, var(--color-flamingo) 45%, #b04fa3 75%, var(--color-brand-600) 100%);
+  background-image: linear-gradient(180deg, var(--color-sun-400) 0%, var(--color-flamingo) 45%, var(--color-brand-500) 75%, var(--color-brand-600) 100%);
   opacity: 0.85;
   -webkit-mask-image: linear-gradient(180deg, #000 0 34%, transparent 34% 37%, #000 37% 44%, transparent 44% 48%, #000 48% 54%, transparent 54% 59%, #000 59% 64%, transparent 64% 71%, #000 71%);
   mask-image: linear-gradient(180deg, #000 0 34%, transparent 34% 37%, #000 37% 44%, transparent 44% 48%, #000 48% 54%, transparent 54% 59%, #000 59% 64%, transparent 64% 71%, #000 71%);

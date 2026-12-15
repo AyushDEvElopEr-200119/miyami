@@ -141,7 +141,7 @@ export function WeatherChart() {
           December through April is dry season — sunny, low humidity and perfect beach weather. Summer is hot and stormy, with the best hotel deals of the year.
         </p>
         <ul className="mt-6 space-y-2 text-sm">
-          <li className="flex items-center gap-2"><span className="size-3 rounded-full bg-sea-500" /> Dry season · best weather</li>
+          <li className="flex items-center gap-2"><span className="size-3 rounded-full bg-brand-700" /> Dry season · best weather</li>
           <li className="flex items-center gap-2"><span className="size-3 rounded-full bg-flamingo" /> Hurricane season (Jun 1 – Nov 30) · lowest prices</li>
         </ul>
         <p className="mt-6 rounded-2xl bg-sea-100 p-4 text-sm font-semibold text-sea-800">
@@ -154,7 +154,7 @@ export function WeatherChart() {
             <div key={x.m} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-2">
               <span className="text-[10px] font-semibold tabular-nums text-muted sm:text-xs">{x.t}°</span>
               <div
-                className={`w-full origin-bottom rounded-t-xl ${dry.has(x.m) ? "bg-sea-500" : "bg-flamingo"} ${x.m === "Dec" ? "ring-4 ring-sun-400/60" : ""}`}
+                className={`w-full origin-bottom rounded-t-xl ${dry.has(x.m) ? "bg-brand-700" : "bg-flamingo"} ${x.m === "Dec" ? "ring-4 ring-sun-400/60" : ""}`}
                 style={{ height: `${((x.t - min) / (max - min)) * 100}%` }}
               />
             </div>

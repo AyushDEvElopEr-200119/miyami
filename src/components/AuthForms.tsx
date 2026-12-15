@@ -34,7 +34,7 @@ export function Field({
         {hint}
       </span>
       {children}
-      {error && <span className="mt-1.5 block text-sm font-medium text-sun-600">{error}</span>}
+      {error && <span className="mt-1.5 block text-sm font-medium text-danger-600">{error}</span>}
     </label>
   );
 }
@@ -192,8 +192,8 @@ function strength(pw: string) {
 }
 const STRENGTH = [
   { label: "Too short", color: "bg-line" },
-  { label: "Weak", color: "bg-sun-500" },
-  { label: "Fair", color: "bg-sun-400" },
+  { label: "Weak", color: "bg-danger-500" },
+  { label: "Fair", color: "bg-amber-400" },
   { label: "Good", color: "bg-sea-500" },
   { label: "Strong", color: "bg-emerald-600" },
 ];
@@ -270,7 +270,7 @@ export function SignUpForm() {
               .
             </span>
           </label>
-          {errors.agree && <p className="font-medium text-sun-600">{errors.agree}</p>}
+          {errors.agree && <p className="font-medium text-danger-600">{errors.agree}</p>}
         </div>
 
         <SubmitButton busy={busy}>

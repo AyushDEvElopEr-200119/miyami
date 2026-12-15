@@ -15,21 +15,21 @@ const nav = [
   { href: "/#deals", label: "Deals", icon: Tag, badge: "-15%" },
 ];
 
-/** The BooyahGo logo (public/brand/logo.png). Use this everywhere the brand appears. */
+/** The BooyahGo logo (public/brand/booyahgo-logo.png). Use this everywhere the brand appears. */
 export function Logo({ className = "h-12 w-auto", priority = false }: { className?: string; priority?: boolean }) {
   return (
     <Image
-      src="/brand/logo.png"
+      src="/brand/booyahgo-logo.png"
       alt="BooyahGo — Making every journey smooth"
-      width={1262}
-      height={691}
+      width={1488}
+      height={703}
       priority={priority}
       className={className}
     />
   );
 }
 
-/** Slim purple strip above the header: member offer + support links. Scrolls away. */
+/** Slim navy strip above the header: member offer + support links. Scrolls away. */
 function TopBar() {
   return (
     <div className="bg-brand-900 text-xs text-white/85">
@@ -77,7 +77,7 @@ export default function Header() {
       <header
         data-header
         className={`sticky top-0 z-50 bg-white/95 print:hidden backdrop-blur-md transition-shadow duration-300 ${
-          scrolled ? "shadow-[0_10px_30px_-12px_rgba(43,29,92,0.35)]" : "shadow-[0_4px_16px_-10px_rgba(43,29,92,0.25)]"
+          scrolled ? "shadow-[0_10px_30px_-12px_rgba(0,36,104,0.35)]" : "shadow-[0_4px_16px_-10px_rgba(0,36,104,0.25)]"
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 md:h-20">
@@ -138,7 +138,7 @@ export default function Header() {
           </button>
         </div>
         {/* Brand accent line */}
-        <div className="h-[3px] bg-gradient-to-r from-brand-800 via-brand-500 to-sun-500" />
+        <div className="h-[3px] bg-gradient-to-r from-brand-800 via-sun-500 to-sun-400" />
 
         {open && (
           <div className="absolute inset-x-0 top-full border-t border-brand-100 bg-white px-4 pb-5 pt-3 shadow-xl shadow-brand-900/15 lg:hidden">

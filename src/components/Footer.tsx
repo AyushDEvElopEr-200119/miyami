@@ -3,7 +3,7 @@ import { Phone } from "lucide-react";
 import { Logo } from "@/components/Header";
 
 const cols = [
-  { title: "Explore", links: [["Hotels", "/hotels"], ["Experiences", "/activities"], ["AI Trip Planner", "/itinerary"], ["Request a Quote", "/quote"], ["Destinations", "/#regions"]] },
+  { title: "Explore", links: [["Hotels", "/hotels"], ["Resorts", "/resorts"], ["Attractions", "/activities"], ["Car Rentals", "/car-rentals"], ["Cruises", "/cruises"], ["Deals", "/#deals"], ["AI Trip Planner", "/itinerary"], ["Request a Quote", "/quote"], ["Destinations", "/#regions"]] },
   { title: "Support", links: [["Help Center", "#"], ["My Trips", "/account"], ["Cancellations & Refunds", "#"], ["Payments", "#"], ["Accessibility", "#"]] },
   { title: "Company", links: [["About BooyahGo", "#"], ["Careers", "#"], ["Press", "#"], ["Get the App", "#"]] },
 ];
@@ -12,7 +12,7 @@ export default function Footer() {
   return (
     <footer className="mt-24 print:hidden bg-gradient-to-b from-brand-800 to-brand-950 text-white/80">
       <div className="bg-sunset h-1.5" />
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-5">
+      <div data-stagger className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-5">
         <div className="md:col-span-2">
           <Link href="/" aria-label="BooyahGo home" className="inline-block rounded-3xl bg-paper px-6 py-4 shadow-lg shadow-black/20">
             <Logo className="h-20 w-auto" />

@@ -343,6 +343,9 @@ export const usd = (n: number) =>
 export const ratingLabel = (r: number) =>
   r >= 9 ? "Exceptional" : r >= 8.5 ? "Excellent" : r >= 8 ? "Very good" : "Good";
 
+/** Resort-style stays: properties with a spa or a kids club. */
+export const isResort = (h: Hotel) => h.amenities.some((a) => a === "Spa" || a === "Kids club");
+
 export const getHotel = (slug: string) => hotels.find((h) => h.slug === slug);
 export const getActivity = (slug: string) => activities.find((a) => a.slug === slug);
 

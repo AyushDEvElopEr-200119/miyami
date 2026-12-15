@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { BadgeCheck, Building2, CalendarDays, CheckCircle2, CreditCard, Download, FileText, Loader2, Lock, MoreHorizontal, RefreshCw, ShieldCheck, Smartphone } from "lucide-react";
 import { DatePicker, fmtDate, plural, useTrip } from "@/components/DatePicker";
+import { PageMotion } from "@/components/Motion";
 import { getActivity, getHotel, hotels, usd } from "@/lib/data";
 
 
@@ -104,8 +105,8 @@ export default function CheckoutForm() {
           </p>
         </div>
 
-        <section className="rounded-3xl border border-line p-6">
-          <h2 className="text-xl font-extrabold">1. Who&apos;s traveling?</h2>
+        <section data-reveal className="rounded-3xl border border-line p-6">
+          <h2 data-no-split className="text-xl font-extrabold">1. Who&apos;s traveling?</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <Field label="First name"><input required className={input} autoComplete="given-name" /></Field>
             <Field label="Last name"><input required className={input} autoComplete="family-name" /></Field>
@@ -117,8 +118,8 @@ export default function CheckoutForm() {
           </label>
         </section>
 
-        <section className="rounded-3xl border border-line p-6">
-          <h2 className="text-xl font-extrabold">2. Payment</h2>
+        <section data-reveal className="rounded-3xl border border-line p-6">
+          <h2 data-no-split className="text-xl font-extrabold">2. Payment</h2>
           <p className="mt-1 text-sm text-muted">You&apos;ll pay on our payment partner&apos;s secure page. BooyahGo never sees or stores your card details.</p>
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {(
@@ -152,8 +153,8 @@ export default function CheckoutForm() {
           </p>
         </section>
 
-        <section className="rounded-3xl border border-line p-6">
-          <h2 className="text-xl font-extrabold">3. Review & book</h2>
+        <section data-reveal className="rounded-3xl border border-line p-6">
+          <h2 data-no-split className="text-xl font-extrabold">3. Review & book</h2>
           <p className="mt-3 text-sm text-muted">
             We&apos;ve rechecked the price and availability with the {activity ? "provider" : "hotel"} for your dates. By selecting &quot;Pay securely&quot; you agree to the BooyahGo Terms of Use, Privacy Policy and the supplier&apos;s cancellation policy.
           </p>
@@ -210,6 +211,7 @@ export default function CheckoutForm() {
           </div>
         </div>
       </aside>
+      <PageMotion />
     </form>
   );
 }

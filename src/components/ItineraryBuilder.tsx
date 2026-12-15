@@ -30,6 +30,7 @@ import {
   Users,
 } from "lucide-react";
 import { DatePicker, addDays, fmtDate, nightsBetween, plural, todayISO, type ISO } from "@/components/DatePicker";
+import { PageMotion } from "@/components/Motion";
 import {
   INTERESTS,
   activities,
@@ -230,10 +231,10 @@ export default function ItineraryBuilder() {
         <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-muted">
           <Sparkles className="size-4 text-sun-500" /> AI Trip Planner
         </p>
-        <h1 className="mt-4 text-5xl sm:text-6xl">
+        <h1 data-hero-title className="mt-4 text-5xl sm:text-6xl">
           Your trip, <em className="font-normal text-brand-600">planned day by day.</em>
         </h1>
-        <p className="mt-4 text-lg text-muted">
+        <p data-hero-fade className="mt-4 text-lg text-muted">
           Tell us where, when and what you love. We build a plan only from real hotels and experiences in our catalogue, so everything in it can be booked.
         </p>
       </div>
@@ -244,6 +245,7 @@ export default function ItineraryBuilder() {
           e.preventDefault();
           run();
         }}
+        data-reveal
         className="mt-10 grid gap-6 rounded-[2rem] bg-paper p-6 sm:p-8 lg:grid-cols-4 print:hidden"
       >
         <label className="block">
@@ -591,6 +593,7 @@ export default function ItineraryBuilder() {
           {toast}
         </div>
       )}
+      <PageMotion />
     </div>
   );
 }

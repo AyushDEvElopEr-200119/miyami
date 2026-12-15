@@ -85,7 +85,7 @@ export default async function ActivityPage({ params }: PageProps<"/activities/[s
         rating={a.rating.toFixed(1)}
         ratingText={label(a.rating)}
         reviews={a.reviews}
-        back={{ href: "/activities", label: "Back to things to do" }}
+        back={{ href: "/activities", label: "Back to attractions" }}
       />
       {/* The tabs stay pinned only while this block is on screen. */}
       <div>
@@ -216,7 +216,7 @@ export default async function ActivityPage({ params }: PageProps<"/activities/[s
 
         <section className="mt-24">
           <SectionHead kicker="More to do" title="You might also like" />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {activities
               .filter((x) => x.slug !== a.slug)
               .slice(0, 4)
@@ -227,7 +227,7 @@ export default async function ActivityPage({ params }: PageProps<"/activities/[s
         </section>
       </div>
       </div>
-      <ClosingCta title="Ready for your next adventure?" href="/activities" cta="Explore things to do" />
+      <ClosingCta title="Ready for your next adventure?" href="/activities" cta="Explore attractions" />
       <PageMotion />
     </>
   );

@@ -243,7 +243,7 @@ export default async function HotelPage({ params }: PageProps<"/hotels/[slug]">)
 
         <section className="mt-24">
           <SectionHead kicker="More hotels" title="You might also like" />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {hotels
               .filter((h) => h.slug !== hotel.slug)
               .slice(0, 3)

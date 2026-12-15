@@ -15,7 +15,8 @@ import {
   Check,
   ChevronRight,
   CreditCard,
-  Gift,
+  Download,
+  FileText,
   Heart,
   LogOut,
   MapPin,
@@ -24,10 +25,13 @@ import {
   QrCode,
   Shield,
   Smartphone,
+  Sparkles,
   Star,
   Ticket,
   User,
+  UserPlus,
   Wallet,
+  XCircle,
 } from "lucide-react";
 import { HotelCard } from "@/components/Cards";
 import { Field, inputClass } from "@/components/AuthForms";
@@ -38,19 +42,15 @@ const member = {
   last: "Rivera",
   initials: "JR",
   since: 2024,
-  tier: "Coral",
-  bucks: 128.4,
-  spent: 2140,
-  nextTier: { name: "Palm", at: 3500 },
   trips: 7,
 };
 
 const TABS = [
   { id: "trips", label: "My trips", icon: Plane },
   { id: "saved", label: "Saved", icon: Heart },
-  { id: "rewards", label: "Rewards", icon: Gift },
+  { id: "plans", label: "Itineraries & quotes", icon: Sparkles },
   { id: "profile", label: "Profile", icon: User },
-  { id: "payment", label: "Payment & security", icon: Wallet },
+  { id: "payment", label: "Payments & security", icon: Wallet },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
 
@@ -94,7 +94,7 @@ export default function AccountDashboard() {
             </span>
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-sea-300">
-                {member.tier} member · since {member.since}
+                Member since {member.since}
               </p>
               <h1 className="mt-1 text-4xl font-semibold sm:text-5xl">
                 Hi, <em className="font-normal text-flamingo">{member.first}.</em>
@@ -106,7 +106,7 @@ export default function AccountDashboard() {
           </div>
           <dl className="grid grid-cols-3 gap-3 sm:gap-4">
             {[
-              { k: "BooyahBucks", v: usd(member.bucks) },
+              { k: "Open quotes", v: 1 },
               { k: "Trips taken", v: member.trips },
               { k: "Saved", v: 4 },
             ].map((s) => (
@@ -150,7 +150,7 @@ export default function AccountDashboard() {
         <div key={tab} className="animate-[fadeUp_.45s_ease-out]">
           {tab === "trips" && <Trips />}
           {tab === "saved" && <Saved />}
-          {tab === "rewards" && <Rewards />}
+          {tab === "plans" && <Plans />}
           {tab === "profile" && <Profile />}
           {tab === "payment" && <Payment />}
         </div>
@@ -197,7 +197,7 @@ function Trips() {
     <>
       <PanelTitle
         title="My trips"
-        sub="Bookings, mobile tickets and receipts."
+        sub="Bookings, vouchers, e-tickets and invoices."
         action={
           <div className="flex rounded-full bg-paper p-1 text-sm font-semibold">
             {(["upcoming", "past"] as const).map((v) => (
@@ -240,11 +240,14 @@ function Trips() {
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                   <p className="text-sm">
                     <span className="font-display text-2xl font-semibold">{usd((hotel.price + hotel.taxesAndFees) * nights)}</span>{" "}
-                    <span className="text-muted">total paid · free cancellation until Dec 16</span>
+                    <span className="text-muted">total paid · free cancellation until Dec 16 · supplier ref HTL-55190</span>
                   </p>
                   <div className="flex flex-wrap gap-2">
+                    <TripAction icon={Download}>Voucher</TripAction>
+                    <TripAction icon={FileText}>Invoice</TripAction>
                     <TripAction icon={CalendarPlus}>Add to calendar</TripAction>
                     <TripAction icon={Navigation}>Directions</TripAction>
+                    <CancelRequest policy="Free cancellation until Dec 16. Full refund to your Visa ending 4242 within 5–7 business days." />
                     <Link href={`/hotels/${hotel.slug}`} className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:bg-black">
                       Manage booking
                     </Link>
@@ -261,12 +264,16 @@ function Trips() {
                 <Image src={sail.images[0]} alt={sail.title} fill sizes="112px" className="object-cover" />
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Experience · Mobile ticket</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Experience · E-ticket · Confirmed</p>
                 <h3 className="mt-2 font-display text-2xl font-semibold">{sail.title}</h3>
                 <p className="mt-1 text-sm text-muted">Sat, Dec 19 · 5:30 PM · {sail.duration} · 2 adults</p>
                 <p className="mt-3 flex items-center gap-1.5 text-sm">
                   <MapPin className="size-4 text-sea-600" /> {sail.meetingPoint}
                 </p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <TripAction icon={Download}>E-ticket PDF</TripAction>
+                  <CancelRequest policy="Free cancellation up to 24 hours before departure. Refund to your original payment method." />
+                </div>
               </div>
             </div>
             {/* ticket stub */}
@@ -276,7 +283,7 @@ function Trips() {
               <QrCode className="size-16 text-sea-900" strokeWidth={1.25} />
               <div className="md:text-center">
                 <p className="font-mono text-sm font-semibold tracking-wider">BG-T-58130</p>
-                <p className="text-xs text-muted">Show at check-in</p>
+                <p className="text-xs text-muted">Show at check-in · works offline</p>
               </div>
             </div>
           </div>
@@ -289,7 +296,7 @@ function Trips() {
               <b className="text-ink">Planning something else?</b> Members save up to 15% on their next stay.
             </p>
             <Link href="/hotels" className="hidden rounded-full bg-sun-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sun-600 sm:block">
-              Find a stay
+              Find a hotel
             </Link>
           </div>
         </div>
@@ -329,12 +336,32 @@ function Trips() {
   );
 }
 
-function TripAction({ icon: Icon, children }: { icon: React.ElementType; children: React.ReactNode }) {
+function TripAction({ icon: Icon, children, onClick }: { icon: React.ElementType; children: React.ReactNode; onClick?: () => void }) {
   return (
-    <button type="button" className="flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm font-semibold hover:border-ink/30">
+    <button type="button" onClick={onClick} className="flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm font-semibold hover:border-ink/30">
       <Icon className="size-4" /> {children}
     </button>
   );
+}
+
+/** Cancellation request: shows the policy first, then logs the request (supplier rules apply). */
+function CancelRequest({ policy }: { policy: string }) {
+  const [state, setState] = useState<"" | "confirm" | "sent">("");
+  if (state === "sent")
+    return <span className="flex items-center gap-1.5 rounded-full bg-sun-100 px-4 py-2.5 text-sm font-semibold text-sun-600">Cancellation requested · we&apos;ll email you</span>;
+  if (state === "confirm")
+    return (
+      <span className="flex w-full flex-wrap items-center gap-2 rounded-2xl bg-sun-100 p-3 text-sm">
+        <span className="flex-1">{policy}</span>
+        <button type="button" onClick={() => setState("sent")} className="rounded-full bg-sun-500 px-4 py-2 font-semibold text-white">
+          Request cancellation
+        </button>
+        <button type="button" onClick={() => setState("")} className="rounded-full px-3 py-2 font-semibold">
+          Keep booking
+        </button>
+      </span>
+    );
+  return <TripAction icon={XCircle} onClick={() => setState("confirm")}>Cancel</TripAction>;
 }
 
 /* ===== Saved ===== */
@@ -345,8 +372,7 @@ function Saved() {
     <>
       <PanelTitle
         title="Saved"
-        sub="We'll email you when prices drop on anything here."
-        action={<span className="rounded-full bg-sea-100 px-4 py-2 text-sm font-semibold text-sea-800">🔔 Price alerts on</span>}
+        sub="Hotels you've saved for later."
       />
       <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
         {saved.map((h) => (
@@ -357,53 +383,83 @@ function Saved() {
   );
 }
 
-/* ===== Rewards ===== */
+/* ===== Itineraries & quotes ===== */
 
-function Rewards() {
-  const pct = Math.round((member.spent / member.nextTier.at) * 100);
-  const history = [
-    { what: "Ocean Drive Palms · Miami Beach", when: "Dec 2, 2026", amt: 24.6 },
-    { what: "Sunset catamaran · Miami Beach", when: "Dec 2, 2026", amt: 6.32 },
-    { what: "The Hudson Grand · New York", when: "Sep 18, 2026", amt: 41.76 },
-    { what: "Welcome bonus", when: "Mar 4, 2024", amt: 10 },
+function Plans() {
+  const [saved, setSaved] = useState<{ city: string; days: number } | null>(null);
+  useEffect(() => {
+    // The AI planner saves the latest itinerary here (until accounts are live).
+    requestAnimationFrame(() => {
+      try {
+        const s = JSON.parse(localStorage.getItem("bg-itinerary") ?? "null");
+        if (s) setSaved({ city: s.prefs.city, days: s.plan.days.length });
+      } catch {}
+    });
+  }, []);
+  const itineraries = [...(saved ? [{ title: `${saved.days} days in ${saved.city}`, sub: "Saved from the AI planner · just now", city: saved.city }] : []), { title: "4 days in Honolulu", sub: "Couple · Comfort · saved Nov 28", city: "Honolulu" }];
+  const quotes = [
+    { ref: "BG-E-40217-v2", title: "Family spring break · Miami Beach", status: "Shared", note: "Economy, Standard & Premium · valid until Dec 22", total: 4180 },
+    { ref: "BG-E-38804-v1", title: "Anniversary weekend · San Francisco", status: "Converted to booking", note: "Standard package accepted Oct 2", total: 2260 },
   ];
   return (
     <>
-      <PanelTitle title="Rewards" sub="Earn BooyahBucks on every booking. Spend them like cash." />
-      <div className="grid gap-6 xl:grid-cols-[1.2fr_1fr]">
-        <div className="bg-sunset rounded-[2rem] p-8 text-white">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-white/80">Available to spend</p>
-          <p className="mt-2 font-display text-6xl font-semibold">{usd(member.bucks)}</p>
-          <p className="mt-1 text-white/85">BooyahBucks · never expire while you&apos;re active</p>
-          <div className="mt-8">
-            <div className="flex justify-between text-sm font-semibold">
-              <span>{member.tier} · 4% back</span>
-              <span>
-                {member.nextTier.name} · 6% back
-              </span>
-            </div>
-            <div className="mt-2 h-3 overflow-hidden rounded-full bg-white/25">
-              <div className="h-full rounded-full bg-white" style={{ width: `${pct}%` }} />
-            </div>
-            <p className="mt-2 text-sm text-white/85">
-              {usd(member.nextTier.at - member.spent)} more in 2026 bookings to reach {member.nextTier.name}.
-            </p>
+      <PanelTitle
+        title="Itineraries & quotes"
+        sub="Your AI trip plans and quotations from our travel experts."
+        action={
+          <div className="flex gap-2">
+            <Link href="/itinerary" className="rounded-full bg-sun-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sun-600">
+              New itinerary
+            </Link>
+            <Link href="/quote" className="rounded-full border border-ink px-5 py-2.5 text-sm font-semibold hover:bg-ink hover:text-white">
+              Request a quote
+            </Link>
           </div>
-          <Link href="/hotels" className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-brand-800 hover:bg-paper">
-            Use on your next stay <ChevronRight className="size-4" />
-          </Link>
-        </div>
-
+        }
+      />
+      <div className="grid gap-6 xl:grid-cols-2">
         <Card>
-          <h3 className="font-display text-2xl font-semibold">Recent activity</h3>
+          <h3 className="flex items-center gap-2 font-display text-2xl font-semibold">
+            <Sparkles className="size-5 text-sun-500" /> Itineraries
+          </h3>
           <ul className="mt-4 divide-y divide-line">
-            {history.map((h) => (
-              <li key={h.what} className="flex items-center justify-between gap-4 py-3.5">
-                <div className="min-w-0">
-                  <p className="truncate font-semibold">{h.what}</p>
-                  <p className="text-sm text-muted">{h.when}</p>
+            {itineraries.map((i) => (
+              <li key={i.title} className="flex items-center justify-between gap-4 py-4">
+                <div>
+                  <p className="font-semibold">{i.title}</p>
+                  <p className="text-sm text-muted">{i.sub}</p>
                 </div>
-                <span className="shrink-0 font-semibold text-emerald-700">+{usd(h.amt)}</span>
+                <Link href={`/itinerary?dest=${encodeURIComponent(i.city)}`} className="shrink-0 rounded-full border border-line px-4 py-2 text-sm font-semibold hover:border-ink/30">
+                  Open
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Card>
+        <Card>
+          <h3 className="flex items-center gap-2 font-display text-2xl font-semibold">
+            <FileText className="size-5 text-brand-600" /> Quotations
+          </h3>
+          <ul className="mt-4 divide-y divide-line">
+            {quotes.map((q) => (
+              <li key={q.ref} className="py-4">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-muted">{q.ref}</p>
+                    <p className="font-semibold">{q.title}</p>
+                    <p className="text-sm text-muted">{q.note}</p>
+                  </div>
+                  <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${q.status === "Shared" ? "bg-brand-100 text-brand-800" : "bg-emerald-100 text-emerald-800"}`}>{q.status}</span>
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <span className="mr-auto font-display text-xl font-semibold">{usd(q.total)}</span>
+                  <TripAction icon={Download}>PDF</TripAction>
+                  {q.status === "Shared" && (
+                    <Link href="/quote" className="rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-white hover:bg-black">
+                      Review & accept
+                    </Link>
+                  )}
+                </div>
               </li>
             ))}
           </ul>
@@ -485,12 +541,42 @@ function Profile() {
         </Card>
 
         <Card>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 className="font-display text-2xl font-semibold">Saved travellers</h3>
+              <p className="text-sm text-muted">Filled in for you at checkout.</p>
+            </div>
+            <button type="button" className="flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-semibold hover:border-ink/30">
+              <UserPlus className="size-4" /> Add traveller
+            </button>
+          </div>
+          <ul className="mt-4 divide-y divide-line">
+            {[
+              { n: "Jordan Rivera", d: "Adult · you" },
+              { n: "Sam Rivera", d: "Adult" },
+              { n: "Maya Rivera", d: "Child · age 8" },
+            ].map((p) => (
+              <li key={p.n} className="flex items-center gap-3 py-3">
+                <span className="grid size-10 place-items-center rounded-full bg-sea-100 font-bold text-sea-800">{p.n[0]}</span>
+                <div className="flex-1">
+                  <p className="font-semibold">{p.n}</p>
+                  <p className="text-sm text-muted">{p.d}</p>
+                </div>
+                <button type="button" className="text-sm font-semibold text-brand-700 hover:underline">
+                  Edit
+                </button>
+              </li>
+            ))}
+          </ul>
+        </Card>
+
+        <Card>
           <h3 className="font-display text-2xl font-semibold">Notifications</h3>
           <div className="mt-2 divide-y divide-line">
             <Toggle label="Trip updates" sub="Check-in reminders, gate and schedule changes." defaultOn />
-            <Toggle label="Price drop alerts" sub="When something you saved gets cheaper." defaultOn />
+            <Toggle label="Quote updates" sub="When a travel expert shares or updates a quotation." defaultOn />
             <Toggle label="Member deals" sub="Weekly flash sales and member-only prices." defaultOn />
-            <Toggle label="Text messages" sub="Get trip updates by SMS. Msg & data rates may apply." />
+            <Toggle label="SMS & WhatsApp" sub="Trip updates and quotes by SMS or WhatsApp. Msg & data rates may apply." />
           </div>
         </Card>
 
@@ -514,10 +600,11 @@ function Profile() {
 function Payment() {
   return (
     <>
-      <PanelTitle title="Payment & security" sub="Saved payment methods and how you sign in." />
+      <PanelTitle title="Payments & security" sub="Payment history, refunds and how you sign in." />
       <div className="grid gap-6 xl:grid-cols-2">
         <Card>
-          <h3 className="font-display text-2xl font-semibold">Payment methods</h3>
+          <h3 className="font-display text-2xl font-semibold">Saved payment methods</h3>
+          <p className="mt-1 text-sm text-muted">Stored securely by our payment partner as tokens. BooyahGo never stores card numbers.</p>
           <div className="mt-6 space-y-4">
             <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-800 to-brand-600 p-5 text-white">
               <div className="flex items-start justify-between">
@@ -531,18 +618,59 @@ function Payment() {
               </div>
             </div>
             <div className="flex items-center gap-4 rounded-2xl border border-line p-4">
-              <span className="grid size-11 place-items-center rounded-xl bg-[#ffc439] font-bold text-[#003087]">P</span>
+              <span className="grid size-11 place-items-center rounded-xl bg-sea-100 font-bold text-sea-800">UPI</span>
               <div className="flex-1">
-                <p className="font-semibold">PayPal</p>
-                <p className="text-sm text-muted">Connected</p>
+                <p className="font-semibold">UPI · jordan@okbank</p>
+                <p className="text-sm text-muted">Verified</p>
               </div>
               <button type="button" className="text-sm font-semibold text-sun-600 hover:underline">
                 Remove
               </button>
             </div>
             <button type="button" className="w-full rounded-2xl border-2 border-dashed border-line py-4 font-semibold text-ink/70 hover:border-sea-500 hover:text-sea-700">
-              + Add a card
+              + Add a payment method
             </button>
+          </div>
+        </Card>
+
+        <Card className="xl:col-span-2">
+          <h3 className="font-display text-2xl font-semibold">Payments & refunds</h3>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full min-w-[560px] text-left text-sm">
+              <thead className="text-xs uppercase tracking-wider text-muted">
+                <tr>
+                  <th className="py-2 font-semibold">Date</th>
+                  <th className="py-2 font-semibold">Booking</th>
+                  <th className="py-2 font-semibold">Method</th>
+                  <th className="py-2 font-semibold">Status</th>
+                  <th className="py-2 text-right font-semibold">Amount</th>
+                  <th className="py-2" />
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {[
+                  { d: "Dec 2, 2026", b: "Ocean Drive Palms · BG-7Q4K2M", m: "Visa •4242", s: "Paid", amt: 1476 },
+                  { d: "Dec 2, 2026", b: "Sunset catamaran · BG-T-58130", m: "UPI", s: "Paid", amt: 158 },
+                  { d: "Oct 9, 2026", b: "The Hudson Grand · BG-3M8P1D", m: "Visa •4242", s: "Partially refunded", amt: -120 },
+                  { d: "Sep 18, 2026", b: "The Hudson Grand · BG-3M8P1D", m: "Visa •4242", s: "Paid", amt: 1044 },
+                ].map((p, i) => (
+                  <tr key={i}>
+                    <td className="py-3 text-muted">{p.d}</td>
+                    <td className="py-3 font-semibold">{p.b}</td>
+                    <td className="py-3">{p.m}</td>
+                    <td className="py-3">
+                      <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${p.s === "Paid" ? "bg-emerald-100 text-emerald-800" : "bg-sun-100 text-sun-600"}`}>{p.s}</span>
+                    </td>
+                    <td className={`py-3 text-right font-semibold ${p.amt < 0 ? "text-emerald-700" : ""}`}>{p.amt < 0 ? `+${usd(-p.amt)}` : usd(p.amt)}</td>
+                    <td className="py-3 text-right">
+                      <button type="button" className="text-xs font-semibold text-brand-700 hover:underline">
+                        Receipt
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </Card>
 

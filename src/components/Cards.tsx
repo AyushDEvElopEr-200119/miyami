@@ -66,7 +66,6 @@ export function HotelCard({ hotel, layout = "grid" }: { hotel: Hotel; layout?: "
           <div className="mt-auto flex items-end justify-between gap-4 pt-5">
             <div className="text-xs font-semibold text-emerald-700">
               {hotel.freeCancellation && <p>✓ Free cancellation</p>}
-              {hotel.payLater && <p>✓ Reserve now, pay later</p>}
             </div>
             <div className="text-right">
               <p className="text-sm text-muted">

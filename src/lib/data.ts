@@ -347,3 +347,74 @@ export const getHotel = (slug: string) => hotels.find((h) => h.slug === slug);
 export const getActivity = (slug: string) => activities.find((a) => a.slug === slug);
 
 export const US_STATES = ["AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY"];
+
+/* ---------------- Trip-planning catalogue ----------------
+ * Free local highlights the AI planner can add between bookable experiences.
+ * No prices here: cost estimates only ever use bookable hotel and activity rates.
+ */
+
+export type Interest = "Culture" | "Adventure" | "Relaxation" | "Food" | "Shopping" | "Nightlife";
+export const INTERESTS: Interest[] = ["Culture", "Adventure", "Relaxation", "Food", "Shopping", "Nightlife"];
+
+/** Maps an activity category to the interest it serves. */
+export const categoryInterest: Record<string, Interest> = {
+  Tours: "Culture",
+  Attractions: "Culture",
+  Outdoors: "Adventure",
+  "Water Sports": "Adventure",
+  "Food & Drink": "Food",
+  Shows: "Nightlife",
+};
+
+export type Highlight = { title: string; area: string; interest: Interest; note: string };
+
+export const highlights: Record<string, Highlight[]> = {
+  "New York": [
+    { title: "Morning walk in Central Park", area: "Midtown", interest: "Relaxation", note: "Bethesda Terrace, Bow Bridge and the Mall" },
+    { title: "The Metropolitan Museum of Art", area: "Upper East Side", interest: "Culture", note: "Allow 3 hours; tickets on site" },
+    { title: "Chelsea Market food crawl", area: "Chelsea", interest: "Food", note: "Tacos, lobster rolls and doughnuts" },
+    { title: "Brooklyn Bridge at sunset", area: "Brooklyn", interest: "Culture", note: "Walk from Manhattan to DUMBO" },
+    { title: "Broadway in Times Square", area: "Midtown", interest: "Nightlife", note: "Neon, street performers, late-night slices" },
+    { title: "Fifth Avenue shopping", area: "Midtown", interest: "Shopping", note: "Flagship stores from 49th to 59th St" },
+  ],
+  "Miami Beach": [
+    { title: "Sunrise on Lummus Park beach", area: "South Beach", interest: "Relaxation", note: "Quietest hour on the sand" },
+    { title: "Art Deco Historic District walk", area: "South Beach", interest: "Culture", note: "Pastel facades along Ocean Drive" },
+    { title: "Wynwood Walls street art", area: "Wynwood", interest: "Culture", note: "Murals, galleries and coffee" },
+    { title: "Cafecito on Calle Ocho", area: "Little Havana", interest: "Food", note: "Cuban coffee and croquetas" },
+    { title: "Lincoln Road shopping", area: "South Beach", interest: "Shopping", note: "Pedestrian mall with shops and cafés" },
+    { title: "Rooftop evening in Brickell", area: "Brickell", interest: "Nightlife", note: "Skyline views over Biscayne Bay" },
+  ],
+  "San Francisco": [
+    { title: "Walk the Golden Gate Bridge", area: "Presidio", interest: "Adventure", note: "Start at the Welcome Center" },
+    { title: "Ferry Building Marketplace", area: "Embarcadero", interest: "Food", note: "Oysters, sourdough and local cheese" },
+    { title: "Pier 39 and the sea lions", area: "Fisherman's Wharf", interest: "Culture", note: "Views of Alcatraz" },
+    { title: "Mission murals and tacos", area: "Mission", interest: "Food", note: "Balmy Alley and Valencia St" },
+    { title: "Union Square shopping", area: "Union Square", interest: "Shopping", note: "Department stores and boutiques" },
+    { title: "Twin Peaks at sunset", area: "Twin Peaks", interest: "Relaxation", note: "360° city view" },
+  ],
+  "Las Vegas": [
+    { title: "Pool day on the Strip", area: "The Strip", interest: "Relaxation", note: "Cabanas at most resorts" },
+    { title: "Bellagio fountains show", area: "The Strip", interest: "Nightlife", note: "Every 15 minutes after dark" },
+    { title: "Fremont Street Experience", area: "Downtown", interest: "Nightlife", note: "LED canopy and live music" },
+    { title: "Red Rock Canyon scenic drive", area: "Red Rock", interest: "Adventure", note: "13-mile loop, timed entry" },
+    { title: "The Forum Shops", area: "The Strip", interest: "Shopping", note: "Inside Caesars Palace" },
+    { title: "The Neon Museum", area: "Downtown", interest: "Culture", note: "Vintage casino signs" },
+  ],
+  Chicago: [
+    { title: "Millennium Park and Cloud Gate", area: "The Loop", interest: "Culture", note: "Free, best early morning" },
+    { title: "Art Institute of Chicago", area: "The Loop", interest: "Culture", note: "Impressionist collection" },
+    { title: "Deep-dish pizza lunch", area: "River North", interest: "Food", note: "Plan 45 minutes to bake" },
+    { title: "Bike the Lakefront Trail", area: "Lakefront", interest: "Adventure", note: "18 miles along Lake Michigan" },
+    { title: "Magnificent Mile", area: "Streeterville", interest: "Shopping", note: "Michigan Avenue shopping" },
+    { title: "Live jazz club night", area: "River North", interest: "Nightlife", note: "Sets start around 8 PM" },
+  ],
+  Honolulu: [
+    { title: "Morning swim at Waikiki Beach", area: "Waikiki", interest: "Relaxation", note: "Calm water before 10 AM" },
+    { title: "Diamond Head summit hike", area: "Diamond Head", interest: "Adventure", note: "Reserve entry; 1.6 mi round trip" },
+    { title: "Pearl Harbor National Memorial", area: "Pearl Harbor", interest: "Culture", note: "Free timed tickets" },
+    { title: "Poke tasting in Kakaʻako", area: "Kakaʻako", interest: "Food", note: "Plus the street murals" },
+    { title: "Ala Moana Center", area: "Ala Moana", interest: "Shopping", note: "Open-air mall" },
+    { title: "Sunset on the Waikiki strip", area: "Waikiki", interest: "Nightlife", note: "Hula and live music at dusk" },
+  ],
+};

@@ -4,9 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { CalendarDays, CheckCircle2, CreditCard, Lock, ShieldCheck } from "lucide-react";
+import { BadgeCheck, Building2, CalendarDays, CheckCircle2, CreditCard, Download, FileText, Loader2, Lock, MoreHorizontal, RefreshCw, ShieldCheck, Smartphone } from "lucide-react";
 import { DatePicker, fmtDate, plural, useTrip } from "@/components/DatePicker";
-import { getActivity, getHotel, hotels, usd, US_STATES as STATES } from "@/lib/data";
+import { getActivity, getHotel, hotels, usd } from "@/lib/data";
 
 
 const input =
@@ -26,8 +26,10 @@ export default function CheckoutForm() {
   const type = sp.get("type") === "activity" ? "activity" : "hotel";
   const slug = sp.get("slug") ?? "";
   const option = sp.get("option") ?? (type === "hotel" ? "Standard King Room" : "10:30 AM");
-  const [pay, setPay] = useState<"card" | "paypal" | "apple">("card");
+  const [pay, setPay] = useState<"card" | "upi" | "netbanking" | "other">("card");
   const [done, setDone] = useState(false);
+  // Initiated → verifying with the gateway → confirming with the supplier → done
+  const [step, setStep] = useState<"" | "gateway" | "verify" | "supplier">("");
   const [trip, setTrip, nights] = useTrip();
 
   const hotel = type === "hotel" ? getHotel(slug) ?? hotels[0] : undefined;
@@ -51,13 +53,27 @@ export default function CheckoutForm() {
       <div className="mx-auto max-w-xl rounded-3xl border border-line p-10 text-center">
         <CheckCircle2 className="mx-auto size-16 text-emerald-600" />
         <h1 className="mt-4 text-3xl font-extrabold">Booyah! You&apos;re booked.</h1>
-        <p className="mt-2 text-muted">Confirmation #BG-48213. We&apos;ve emailed your itinerary and receipt.</p>
+        <p className="mt-2 text-muted">Booking BG-48213 · supplier ref {activity ? "PRV-7731" : "HTL-55190"}. Payment verified and confirmed with the {activity ? "provider" : "hotel"}.</p>
         <p className="mt-6 font-bold">{item.title}</p>
         <p className="text-sm text-muted">{item.line1}</p>
         <p className="mt-1 text-sm font-semibold">{activity ? fmtDate(trip.day) : `${fmtDate(trip.checkIn)} – ${fmtDate(trip.checkOut)}`}</p>
-        <Link href="/" className="mt-8 inline-block rounded-xl bg-brand-800 px-6 py-3 font-bold text-white">
-          Back to home
-        </Link>
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
+          <button type="button" onClick={() => window.print()} className="flex items-center gap-2 rounded-xl border border-line px-4 py-2.5 text-sm font-bold">
+            <Download className="size-4" /> {activity ? "E-ticket & QR code" : "Hotel voucher"} (PDF)
+          </button>
+          <button type="button" onClick={() => window.print()} className="flex items-center gap-2 rounded-xl border border-line px-4 py-2.5 text-sm font-bold">
+            <FileText className="size-4" /> Invoice & receipt
+          </button>
+        </div>
+        <p className="mt-4 text-sm text-muted">We&apos;ve emailed your voucher, invoice and receipt. They&apos;re also in My Trips.</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Link href="/account" className="inline-block rounded-xl bg-brand-800 px-6 py-3 font-bold text-white">
+            Go to My Trips
+          </Link>
+          <Link href="/" className="inline-block rounded-xl border border-line px-6 py-3 font-bold">
+            Back to home
+          </Link>
+        </div>
       </div>
     );
   }
@@ -66,8 +82,18 @@ export default function CheckoutForm() {
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        setDone(true);
+        // Simulates: provisional booking → gateway payment → server verification → supplier confirmation.
+        setStep("gateway");
+        setTimeout(() => setStep("verify"), 1100);
+        setTimeout(() => setStep("supplier"), 2000);
+        setTimeout(() => {
+          setStep("");
+          setDone(true);
+          window.scrollTo({ top: 0 });
+        }, 2900);
       }}
+      // Amounts stay in the charge currency here, whatever display currency is picked.
+      data-no-currency
       className="grid gap-10 lg:grid-cols-[1fr_400px]"
     >
       <div className="space-y-8">
@@ -93,60 +119,47 @@ export default function CheckoutForm() {
 
         <section className="rounded-3xl border border-line p-6">
           <h2 className="text-xl font-extrabold">2. Payment</h2>
-          <div className="mt-5 grid grid-cols-3 gap-3">
+          <p className="mt-1 text-sm text-muted">You&apos;ll pay on our payment partner&apos;s secure page. BooyahGo never sees or stores your card details.</p>
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {(
               [
-                ["card", "Credit / Debit"],
-                ["paypal", "PayPal"],
-                ["apple", "Apple Pay"],
+                ["card", "Card", CreditCard],
+                ["upi", "UPI", Smartphone],
+                ["netbanking", "Net banking", Building2],
+                ["other", "Other", MoreHorizontal],
               ] as const
-            ).map(([id, label]) => (
+            ).map(([id, label, Icon]) => (
               <button
                 key={id}
                 type="button"
+                aria-pressed={pay === id}
                 onClick={() => setPay(id)}
-                className={`rounded-xl border-2 py-3 text-sm font-bold ${pay === id ? "border-brand-700 bg-brand-50 text-brand-800" : "border-line"}`}
+                className={`flex flex-col items-center gap-1.5 rounded-xl border-2 py-3 text-sm font-bold ${pay === id ? "border-brand-700 bg-brand-50 text-brand-800" : "border-line"}`}
               >
+                <Icon className="size-5" />
                 {label}
               </button>
             ))}
           </div>
-
-          {pay === "card" ? (
-            <div className="mt-5 grid gap-4 sm:grid-cols-6">
-              <Field label="Name on card" className="sm:col-span-6"><input className={input} autoComplete="cc-name" /></Field>
-              <Field label="Card number" className="sm:col-span-6">
-                <div className="relative">
-                  <input className={input} inputMode="numeric" autoComplete="cc-number" placeholder="1234 5678 9012 3456" />
-                  <CreditCard className="absolute right-4 top-1/2 size-5 -translate-y-1/2 text-muted" />
-                </div>
-              </Field>
-              <Field label="Expiration (MM/YY)" className="sm:col-span-3"><input className={input} autoComplete="cc-exp" placeholder="MM/YY" /></Field>
-              <Field label="Security code (CVV)" className="sm:col-span-3"><input className={input} autoComplete="cc-csc" placeholder="123" /></Field>
-              <Field label="Billing address" className="sm:col-span-6"><input className={input} autoComplete="address-line1" placeholder="Street address" /></Field>
-              <Field label="City" className="sm:col-span-3"><input className={input} autoComplete="address-level2" /></Field>
-              <Field label="State" className="sm:col-span-1">
-                <select className={input} autoComplete="address-level1" defaultValue="">
-                  <option value="" disabled>—</option>
-                  {STATES.map((s) => <option key={s}>{s}</option>)}
-                </select>
-              </Field>
-              <Field label="ZIP code" className="sm:col-span-2"><input className={input} inputMode="numeric" autoComplete="postal-code" placeholder="10001" /></Field>
-            </div>
-          ) : (
-            <p className="mt-5 rounded-xl bg-canvas p-4 text-sm text-muted">
-              You&apos;ll be redirected to {pay === "paypal" ? "PayPal" : "Apple Pay"} to complete your payment securely.
-            </p>
-          )}
+          <div className="mt-5 rounded-xl bg-canvas p-4 text-sm text-ink/80">
+            {pay === "card" && <p>Credit and debit cards (Visa, Mastercard, Amex, RuPay). You&apos;ll enter your card on the gateway&apos;s secure page and may be asked for a one-time password by your bank.</p>}
+            {pay === "upi" && <p>Pay with any UPI app. You&apos;ll get a request on your UPI app or a QR code to scan on the gateway&apos;s page.</p>}
+            {pay === "netbanking" && <p>Choose your bank on the gateway&apos;s page and sign in to your bank to approve the payment.</p>}
+            {pay === "other" && <p>Wallets, EMI and other methods enabled by our payment partner are shown on the gateway&apos;s page.</p>}
+          </div>
+          <p className="mt-3 flex items-center gap-2 text-xs text-muted">
+            <ShieldCheck className="size-4 shrink-0 text-emerald-700" /> Payments are verified with the gateway before your booking is confirmed. If a payment is pending, we hold your booking and keep you updated.
+          </p>
         </section>
 
         <section className="rounded-3xl border border-line p-6">
           <h2 className="text-xl font-extrabold">3. Review & book</h2>
           <p className="mt-3 text-sm text-muted">
-            By selecting &quot;Complete booking&quot; you agree to the BooyahGo Terms of Use, Privacy Policy and the supplier&apos;s cancellation policy.
+            We&apos;ve rechecked the price and availability with the {activity ? "provider" : "hotel"} for your dates. By selecting &quot;Pay securely&quot; you agree to the BooyahGo Terms of Use, Privacy Policy and the supplier&apos;s cancellation policy.
           </p>
-          <button type="submit" className="mt-5 w-full rounded-xl bg-sun-500 py-4 text-lg font-bold text-white hover:bg-sun-600 sm:w-auto sm:px-12">
-            Complete booking · {usd(total)}
+          <button type="submit" disabled={step !== ""} className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-sun-500 py-4 text-lg font-bold text-white hover:bg-sun-600 disabled:opacity-80 sm:w-auto sm:px-12">
+            {step ? <Loader2 className="size-5 animate-spin" /> : <Lock className="size-5" />}
+            {step === "gateway" ? "Opening secure payment…" : step === "verify" ? "Verifying payment…" : step === "supplier" ? "Confirming your booking…" : `Pay securely · ${usd(total)}`}
           </button>
         </section>
       </div>
@@ -180,16 +193,19 @@ export default function CheckoutForm() {
                 </div>
               )}
             />
-            {item.cancel && <p className="mt-2 text-sm font-semibold text-emerald-700">✓ Free cancellation available</p>}
+            {item.cancel ? <p className="mt-2 text-sm font-semibold text-emerald-700">✓ Free cancellation available</p> : <p className="mt-2 text-sm font-semibold text-sun-600">Non-refundable · see policy before paying</p>}
 
             <dl className="mt-5 space-y-2 border-t border-line pt-5 text-sm">
               <div className="flex justify-between"><dt>{item.qtyLabel}</dt><dd>{usd(item.base)}</dd></div>
               <div className="flex justify-between"><dt>Taxes & fees</dt><dd>{usd(item.fees)}</dd></div>
               <div className="flex justify-between border-t border-line pt-3 text-lg font-extrabold"><dt>Total (USD)</dt><dd>{usd(total)}</dd></div>
             </dl>
-            <p className="mt-2 text-xs text-muted">Total price shown includes all mandatory taxes and fees.</p>
+            <p className="mt-2 text-xs text-muted">Checkout is shown and charged in USD, the currency our payment partner settles in. Your bank may apply its own conversion.</p>
+            <p className="mt-3 flex items-center gap-2 rounded-xl bg-emerald-50 p-3 text-xs font-semibold text-emerald-800">
+              <RefreshCw className="size-4 shrink-0" /> Price rechecked with the {activity ? "provider" : "hotel"} just now — no change.
+            </p>
             <p className="mt-5 flex items-center gap-2 rounded-xl bg-brand-50 p-3 text-xs font-semibold text-brand-800">
-              <ShieldCheck className="size-4 shrink-0" /> Price match promise — found it cheaper? We&apos;ll refund the difference.
+              <BadgeCheck className="size-4 shrink-0" /> Instant {activity ? "e-ticket with QR code" : "hotel voucher"} and invoice once confirmed.
             </p>
           </div>
         </div>

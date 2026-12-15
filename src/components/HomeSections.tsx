@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Check, Clock, Crown, Gift, MapPin, Shell, Smartphone, Star, Sun, TreePalm } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Clock, FileText, MapPin, MessageCircle, Smartphone, Sparkles, Star, Sun } from "lucide-react";
 import { activities, getActivity, img, usd } from "@/lib/data";
 
 export function Kicker({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
@@ -173,47 +173,67 @@ export function WeatherChart() {
   );
 }
 
-/* ---------------- BooyahBucks rewards tiers ---------------- */
+/* ---------------- Smart trip tools (AI planner, quotes, support) ---------------- */
 
-const tiers = [
-  { name: "Sand", icon: Shell, req: "Free to join", back: 2, perks: ["Member-only prices", "2% back in BooyahBucks", "Price-drop alerts"], featured: false },
-  { name: "Coral", icon: TreePalm, req: "After 5 trips", back: 4, perks: ["Everything in Sand", "4% back in BooyahBucks", "Free breakfast at select hotels", "Early check-in when available"], featured: true },
-  { name: "Palm", icon: Crown, req: "After 10 trips", back: 6, perks: ["Everything in Coral", "6% back in BooyahBucks", "Room upgrades when available", "Priority 24/7 phone line"], featured: false },
+const aiTools = [
+  {
+    icon: Sparkles,
+    name: "AI Trip Planner",
+    blurb: "Tell us where, when, who's coming and what you love. Get a day-by-day plan built from real hotels and experiences you can book.",
+    points: ["Family, couple, solo or group plans", "Edit, reorder or regenerate any day", "Share a link or download a PDF"],
+    cta: "Plan my trip",
+    href: "/itinerary",
+    featured: true,
+  },
+  {
+    icon: FileText,
+    name: "Request a Quote",
+    blurb: "Planning something bigger? Send your requirements and our team returns priced Economy, Standard and Premium options.",
+    points: ["Prices from live, verified rates", "Branded PDF quotation", "Accept online and pay securely"],
+    cta: "Get a quote",
+    href: "/quote",
+    featured: false,
+  },
+  {
+    icon: MessageCircle,
+    name: "Chat & Support",
+    blurb: "Our AI assistant answers questions about bookings, vouchers and policies, and hands you to a real person whenever you need one.",
+    points: ["Instant answers, any time", "Human handover with full context", "Track your support tickets"],
+    cta: "Open chat",
+    href: "#chat",
+    featured: false,
+  },
 ];
 
-export function RewardsTiers() {
+export function PlanWithAI() {
   return (
     <div data-stagger className="grid items-stretch gap-5 lg:grid-cols-3">
-      {tiers.map((t) => {
+      {aiTools.map((t) => {
         const Icon = t.icon;
         return (
           <div
             key={t.name}
             className={`relative flex flex-col rounded-[2rem] p-8 ${t.featured ? "bg-sunset text-white shadow-2xl shadow-flamingo/30 lg:-my-4" : "border border-line bg-paper"}`}
           >
-            {t.featured && <span className="absolute right-6 top-6 rounded-full bg-white/20 px-3 py-1 text-xs font-bold backdrop-blur">Most loved</span>}
+            {t.featured && <span className="absolute right-6 top-6 rounded-full bg-white/20 px-3 py-1 text-xs font-bold backdrop-blur">New</span>}
             <span className={`grid size-12 place-items-center rounded-2xl ${t.featured ? "bg-white/20" : "bg-sea-100 text-sea-700"}`}>
               <Icon className="size-6" />
             </span>
             <p className="mt-6 font-display text-4xl font-semibold">{t.name}</p>
-            <p className={`text-sm ${t.featured ? "text-white/80" : "text-muted"}`}>{t.req}</p>
-            <p className="mt-6">
-              <span data-count={t.back} className="font-display text-6xl font-semibold">{t.back}</span>
-              <span className="font-display text-3xl">%</span>
-              <span className={`ml-2 text-sm ${t.featured ? "text-white/80" : "text-muted"}`}>back on every trip</span>
-            </p>
-            <ul className="mt-6 space-y-2.5 text-sm">
-              {t.perks.map((p) => (
+            <p className={`mt-3 text-sm leading-relaxed ${t.featured ? "text-white/85" : "text-muted"}`}>{t.blurb}</p>
+            <ul className="mb-8 mt-6 space-y-2.5 text-sm">
+              {t.points.map((p) => (
                 <li key={p} className="flex gap-2">
-                  <Check className={`mt-0.5 size-4 shrink-0 ${t.featured ? "" : "text-sea-600"}`} /> {p}
+                  <Star className={`mt-0.5 size-4 shrink-0 ${t.featured ? "" : "text-sea-600"}`} /> {p}
                 </li>
               ))}
             </ul>
-            <button
-              className={`mt-8 rounded-full py-3 font-semibold ${t.featured ? "bg-white text-ink hover:bg-sea-100" : "border border-ink hover:bg-ink hover:text-white"}`}
+            <Link
+              href={t.href}
+              className={`mt-auto flex items-center justify-center gap-2 rounded-full py-3 font-semibold ${t.featured ? "bg-white text-ink hover:bg-sea-100" : "border border-ink hover:bg-ink hover:text-white"}`}
             >
-              {t.featured ? "Join free & start earning" : "Learn more"}
-            </button>
+              {t.cta} <ArrowRight className="size-4" />
+            </Link>
           </div>
         );
       })}
@@ -226,12 +246,12 @@ export function RewardsTiers() {
 const reviews = [
   { name: "Ashley R.", from: "Charlotte, NC", trip: "Ocean Drive Palms", text: "Booked hotel + sunset cruise together and saved $40. The cruise was the highlight of our anniversary!" },
   { name: "Marcus T.", from: "Atlanta, GA", trip: "Little Havana food tour", text: "Our guide was born on Calle Ocho. I still dream about those croquetas." },
-  { name: "Jenna & Tom", from: "Columbus, OH", trip: "Miami Beach getaway", text: "No resort fee surprise at check-in. The price we saw was exactly what we paid." },
-  { name: "Priya S.", from: "Austin, TX", trip: "Key Biscayne stay", text: "Free cancellation let us move our dates when the weather turned. Zero hassle." },
-  { name: "Dave K.", from: "Denver, CO", trip: "Snorkel the reef", text: "Saw two sea turtles! Mobile ticket worked perfectly at the dock." },
-  { name: "Lauren M.", from: "Boston, MA", trip: "Brickell rooftop hotel", text: "Called support at 2 AM about a late check-in — a real person answered in a minute." },
+  { name: "Jenna & Tom", from: "Columbus, OH", trip: "Miami Beach getaway", text: "The price was rechecked before we paid, so there were no surprises at check-in." },
+  { name: "Priya S.", from: "Austin, TX", trip: "Key Biscayne stay", text: "Cancelled from My Trips when the weather turned and the refund came straight back to my card." },
+  { name: "Dave K.", from: "Denver, CO", trip: "Snorkel the reef", text: "Saw two sea turtles! The QR e-ticket worked offline at the dock." },
+  { name: "Lauren M.", from: "Boston, MA", trip: "Brickell rooftop hotel", text: "Chatted about a late check-in at 2 AM. The assistant passed me to a real person in a minute." },
   { name: "Carlos V.", from: "San Antonio, TX", trip: "Family spring break", text: "Kids club, pool, beach — the vibe filter found exactly what we needed." },
-  { name: "Megan W.", from: "Seattle, WA", trip: "Wynwood weekend", text: "Earned enough BooyahBucks on this trip to cover a night on the next one." },
+  { name: "Megan W.", from: "Seattle, WA", trip: "Wynwood weekend", text: "The AI planner put our whole weekend together in a minute, and we booked it all in one go." },
 ];
 
 function ReviewCard({ r }: { r: (typeof reviews)[number] }) {
@@ -294,9 +314,9 @@ export function AppDownload() {
           </h2>
           <ul className="mt-8 space-y-4">
             {[
-              { icon: Smartphone, t: "Mobile tickets & hotel keys", d: "Show your phone, skip the line." },
-              { icon: Clock, t: "Live trip timeline", d: "Check-in reminders and tour start times." },
-              { icon: Gift, t: "$25 off your first app booking", d: "App-only flash deals every Friday." },
+              { icon: Smartphone, t: "Vouchers & QR e-tickets, even offline", d: "Hotel vouchers and experience tickets saved on your phone." },
+              { icon: Clock, t: "My Trips & push alerts", d: "Booking confirmations, payment updates, reminders and quote replies." },
+              { icon: MessageCircle, t: "AI planner & live chat", d: "Build itineraries and chat with support from the app." },
             ].map(({ icon: Icon, t, d }) => (
               <li key={t} className="flex gap-4">
                 <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/10">
@@ -330,7 +350,7 @@ export function AppDownload() {
                 <p className="flex items-center gap-1 text-xs text-muted">
                   <MapPin className="size-3" /> Miami Beach Marina · 5:30 PM
                 </p>
-                <div className="mt-3 rounded-xl bg-ink py-2 text-center text-xs font-bold text-white">Show mobile ticket</div>
+                <div className="mt-3 rounded-xl bg-ink py-2 text-center text-xs font-bold text-white">Show QR e-ticket</div>
               </div>
             </div>
             <div className="mt-3 flex items-center gap-3 rounded-2xl bg-paper p-3 text-ink shadow">

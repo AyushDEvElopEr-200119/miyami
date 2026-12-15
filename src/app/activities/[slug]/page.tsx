@@ -209,7 +209,7 @@ export default async function ActivityPage({ params }: PageProps<"/activities/[s
               qtyLabel={`${ADULTS} adults total`}
               checkoutBase={checkoutBase}
               defaultItem={sunset ? "Sunset sail · 5:30 PM" : "Morning departure · 9:00 AM"}
-              perks={[a.freeCancellation ? "Free cancellation up to 24 hrs" : "Best price guarantee", "Reserve now, pay later", "Mobile ticket"]}
+              perks={[a.freeCancellation ? "Free cancellation up to 24 hrs" : "Cancellation policy shown before you pay", "Availability rechecked before payment", "E-ticket with QR code"]}
             />
           </aside>
         </div>

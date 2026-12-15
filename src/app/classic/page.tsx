@@ -152,7 +152,7 @@ export default function ClassicHome() {
                     <p className="absolute bottom-3 left-4 right-4 font-semibold">{w.idea}</p>
                   </div>
                   <p className="mt-3 flex items-center justify-between text-sm text-white/70">
-                    Stays from <span className="text-lg font-extrabold text-white">{usd(w.from)}</span>
+                    Hotels from <span className="text-lg font-extrabold text-white">{usd(w.from)}</span>
                   </p>
                 </Link>
               ))}
@@ -165,7 +165,7 @@ export default function ClassicHome() {
       <section className="mx-auto max-w-7xl px-4 pt-24 sm:px-6">
         <div className="text-center">
           <Eyebrow>Better together</Eyebrow>
-          <h2 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">Stay + Do combos</h2>
+          <h2 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">Hotel + Do combos</h2>
           <p className="mx-auto mt-3 max-w-xl text-lg text-muted">Pair a hotel with a top experience and save 15% on the activity. One checkout, one itinerary.</p>
         </div>
 
@@ -222,7 +222,7 @@ export default function ClassicHome() {
             </Eyebrow>
             <div>
               <p className="text-4xl font-extrabold leading-tight sm:text-5xl">The price you see is the price you pay.</p>
-              <p className="mt-4 max-w-md text-white/75">Every rate includes taxes and mandatory fees. No resort-fee surprises at check-in, ever.</p>
+              <p className="mt-4 max-w-md text-white/75">Every rate is rechecked with the supplier right before you pay, with taxes and fees shown before you confirm.</p>
             </div>
           </div>
           <div className="flex flex-col justify-end rounded-[2rem] bg-sun-100 p-6">
@@ -236,7 +236,7 @@ export default function ClassicHome() {
           </div>
           <div className="flex flex-col justify-end rounded-[2rem] border border-line p-6">
             <p className="text-5xl font-extrabold text-brand-700">24/7</p>
-            <p className="font-semibold">U.S.-based support</p>
+            <p className="font-semibold">AI chat + human support</p>
           </div>
           <div className="flex flex-col justify-end rounded-[2rem] bg-brand-100 p-6">
             <p className="text-5xl font-extrabold text-brand-800">18,000+</p>

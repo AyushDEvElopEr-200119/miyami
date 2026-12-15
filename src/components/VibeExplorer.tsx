@@ -51,7 +51,7 @@ export default function VibeExplorer() {
   const picks = [
     ...v.hotels.map((s) => {
       const h = hotels.find((x) => x.slug === s)!;
-      return { kind: "Stay", href: `/hotels/${h.slug}`, title: h.name, sub: `${h.city}, ${h.state}`, image: h.images[0], price: `${usd(h.price)}/night`, rating: `${h.rating.toFixed(1)}/10` };
+      return { kind: "Hotel", href: `/hotels/${h.slug}`, title: h.name, sub: `${h.city}, ${h.state}`, image: h.images[0], price: `${usd(h.price)}/night`, rating: `${h.rating.toFixed(1)}/10` };
     }),
     ...v.activities.map((s) => {
       const a = activities.find((x) => x.slug === s)!;
@@ -95,7 +95,7 @@ export default function VibeExplorer() {
                   <Image src={p.image} alt="" fill sizes="80px" className="object-cover" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${p.kind === "Stay" ? "bg-brand-100 text-brand-800" : "bg-sun-100 text-sun-600"}`}>
+                  <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${p.kind === "Hotel" ? "bg-brand-100 text-brand-800" : "bg-sun-100 text-sun-600"}`}>
                     {p.kind}
                   </span>
                   <p className="mt-1 truncate font-bold group-hover:text-brand-700">{p.title}</p>

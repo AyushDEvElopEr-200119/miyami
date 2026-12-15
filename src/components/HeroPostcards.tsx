@@ -30,7 +30,7 @@ const slides = [
     state: "Miami Beach, FL",
     lines: ["Salt, sun", "& South Beach."],
     blurb: "Wake up steps from the sand. Oceanfront stays with the total price up front — taxes and fees included.",
-    cta: "Beachfront stays from $289",
+    cta: "Beachfront hotels from $289",
     href: "/hotels",
     image: img("1589083130544-0d6a2926e519", 2000),
     alt: "Aerial view of Miami Beach with turquoise water",
